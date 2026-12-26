@@ -16,8 +16,11 @@ import io.github.allycat3372.esalazioni.macchine.SerbatoioEntity;
 import io.github.allycat3372.esalazioni.macchine.TuboEntity;
 import io.github.allycat3372.esalazioni.mondo.SaccaGas;
 import io.github.allycat3372.esalazioni.oggetti.Ampolla;
+import io.github.allycat3372.esalazioni.oggetti.CristalloSentinella;
 import io.github.allycat3372.esalazioni.oggetti.Maschera;
 import io.github.allycat3372.esalazioni.oggetti.Rilevatore;
+import io.github.allycat3372.esalazioni.oggetti.Scheggia;
+import io.github.allycat3372.esalazioni.oggetti.ScheggiaEntity;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +31,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -58,6 +63,8 @@ public final class Registri {
 
     private static final DeferredRegister<BlockEntityType<?>> ENTITA =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Esalazioni.MODID);
+    private static final DeferredRegister<EntityType<?>> CREATURE =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Esalazioni.MODID);
     private static final DeferredRegister<MenuType<?>> MENU =
             DeferredRegister.create(ForgeRegistries.MENU_TYPES, Esalazioni.MODID);
 
@@ -95,6 +102,17 @@ public final class Registri {
                     .pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> FORNO = blocco("forno_gas", () -> new BloccoFornoGas(metallo()));
 
+    public static final RegistryObject<Block> SENTINELLA = blocco("cristallo_sentinella",
+            () -> new CristalloSentinella(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
+                    .sound(SoundType.AMETHYST).strength(1.0F).noOcclusion()
+                    .lightLevel(s -> s.getValue(CristalloSentinella.ACCESO) ? 12 : 0)));
+
+    public static final RegistryObject<Item> SCHEGGIA = OGGETTI.register("scheggia_luminosa", Scheggia::new);
+    public static final RegistryObject<EntityType<ScheggiaEntity>> SCHEGGIA_ENTITY =
+            CREATURE.register("scheggia_luminosa", () -> EntityType.Builder
+                    .<ScheggiaEntity>of(ScheggiaEntity::new, MobCategory.MISC).sized(0.25F, 0.25F)
+                    .clientTrackingRange(4).updateInterval(10).build("scheggia_luminosa"));
+
     public static final RegistryObject<BlockEntityType<TuboEntity>> TUBO_ENTITY =
             entita("tubo", TuboEntity::new, TUBO);
     public static final RegistryObject<BlockEntityType<PompaEntity>> POMPA_ENTITY =
@@ -119,6 +137,8 @@ public final class Registri {
                 .icon(() -> RILEVATORE.get().getDefaultInstance())
                 .displayItems((parametri, uscita) -> {
                     uscita.accept(RILEVATORE.get());
+                    uscita.accept(SENTINELLA.get());
+                    uscita.accept(SCHEGGIA.get());
                     uscita.accept(MASCHERA_STOFFA.get());
                     uscita.accept(MASCHERA_FERRO.get());
                     for (var macchina : List.of(LANTERNA, TUBO, POMPA, ASPIRATORE, SERBATOIO, FORNO)) {
@@ -153,6 +173,7 @@ public final class Registri {
         OGGETTI.register(bus);
         SUONI.register(bus);
         ENTITA.register(bus);
+        CREATURE.register(bus);
         MENU.register(bus);
         GENERATORI.register(bus);
         SCHEDE.register(bus);

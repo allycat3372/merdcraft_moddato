@@ -1,0 +1,30 @@
+{
+  "parent": "esalazioni:ampolla",
+  "display": {
+    "icon": {
+      "item": "esalazioni:ampolla_nube_elettrica"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.nether.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.nether.testo"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:ampolla_nube_elettrica",
+              "esalazioni:ampolla_nebbia_corrosiva"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

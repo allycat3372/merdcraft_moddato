@@ -1,0 +1,42 @@
+{
+  "parent": "esalazioni:radice",
+  "display": {
+    "icon": {
+      "item": "esalazioni:ampolla_grisu"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.ampolla.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.ampolla.testo"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:ampolla_grisu",
+              "esalazioni:ampolla_gas_roggio",
+              "esalazioni:ampolla_fumo",
+              "esalazioni:ampolla_polvere_carbone",
+              "esalazioni:ampolla_mofeta",
+              "esalazioni:ampolla_vapore",
+              "esalazioni:ampolla_fumi_nitrosi",
+              "esalazioni:ampolla_vapore_acido",
+              "esalazioni:ampolla_oscuria",
+              "esalazioni:ampolla_nube_elettrica",
+              "esalazioni:ampolla_nebbia_corrosiva",
+              "esalazioni:ampolla_gas_solare",
+              "esalazioni:ampolla_nebbia_errante",
+              "esalazioni:ampolla_elio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

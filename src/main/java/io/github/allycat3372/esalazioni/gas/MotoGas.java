@@ -34,6 +34,7 @@ public final class MotoGas {
     private static final class Conteggio {
         long tick = -1;
         int fatti;
+        long nanosecondi;
     }
 
     private MotoGas() {
@@ -45,24 +46,44 @@ public final class MotoGas {
         return c == null ? 0 : c.fatti;
     }
 
-    private static boolean entroIlLimite(ServerLevel level) {
+    /** Tempo speso per muovere i gas nell'ultimo tick attivo della dimensione. */
+    public static long nanosecondiUltimoTick(ServerLevel level) {
+        Conteggio c = CONTEGGI.get(level);
+        return c == null ? 0 : c.nanosecondi;
+    }
+
+    /** Il conteggio del tick in corso, oppure null se per questo tick si è già fatto abbastanza. */
+    private static Conteggio entroIlLimite(ServerLevel level) {
         Conteggio c = CONTEGGI.computeIfAbsent(level, l -> new Conteggio());
         long ora = level.getGameTime();
         if (c.tick != ora) {
             c.tick = ora;
             c.fatti = 0;
+            c.nanosecondi = 0;
         }
-        if (c.fatti >= Config.AGGIORNAMENTI_PER_TICK.get()) {
-            return false;
+        if (c.fatti >= Config.AGGIORNAMENTI_PER_TICK.get()
+                || c.nanosecondi >= Config.MILLISECONDI_PER_TICK.get() * 1_000_000L) {
+            return null;
         }
         c.fatti++;
-        return true;
+        return c;
     }
 
     static void aggiorna(BloccoGas gas, BlockState stato, ServerLevel level, BlockPos pos, RandomSource caso) {
-        if (!entroIlLimite(level)) {
+        Conteggio conteggio = entroIlLimite(level);
+        if (conteggio == null) {
             // Rimandato, con precedenza: così nessun blocco aspetta all'infinito.
             level.scheduleTick(pos, gas, 1, TickPriority.HIGH);
+            return;
+        }
+        long inizio = System.nanoTime();
+        passo(gas, stato, level, pos, caso);
+        conteggio.nanosecondi += System.nanoTime() - inizio;
+    }
+
+    private static void passo(BloccoGas gas, BlockState stato, ServerLevel level, BlockPos pos, RandomSource caso) {
+        if (Combustione.innescato(level, pos)) {
+            level.scheduleTick(pos, gas, gas.tipo.passo);
             return;
         }
         if (gas.tipo.fuoco.siAccende() && Combustione.haInnescoVicino(level, pos)) {
@@ -71,6 +92,10 @@ public final class MotoGas {
         }
         int quantita = stato.getValue(BloccoGas.CONCENTRAZIONE);
         if (Reazioni.reagisci(gas.tipo, level, pos, quantita)) {
+            return;
+        }
+        if (gas.tipo.agisceDaFermo() && caso.nextInt(4) == 0
+                && Poteri.agisci(gas.tipo, level, pos, quantita, caso)) {
             return;
         }
         if (gas.tipo.fuoco == Infiammabilita.FIAMMA) {

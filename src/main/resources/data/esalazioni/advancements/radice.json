@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "item": "esalazioni:rilevatore"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.radice.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.radice.testo"
+    },
+    "frame": "task",
+    "background": "esalazioni:textures/block/forno_gas_lato.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:rilevatore",
+              "esalazioni:maschera_stoffa",
+              "esalazioni:ampolla_grisu",
+              "esalazioni:ampolla_gas_roggio",
+              "esalazioni:ampolla_fumo",
+              "esalazioni:ampolla_polvere_carbone",
+              "esalazioni:ampolla_mofeta",
+              "esalazioni:ampolla_vapore",
+              "esalazioni:ampolla_fumi_nitrosi",
+              "esalazioni:ampolla_vapore_acido",
+              "esalazioni:ampolla_oscuria",
+              "esalazioni:ampolla_nube_elettrica",
+              "esalazioni:ampolla_nebbia_corrosiva",
+              "esalazioni:ampolla_gas_solare",
+              "esalazioni:ampolla_nebbia_errante",
+              "esalazioni:ampolla_elio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

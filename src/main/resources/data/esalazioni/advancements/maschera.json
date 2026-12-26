@@ -1,0 +1,29 @@
+{
+  "parent": "esalazioni:radice",
+  "display": {
+    "icon": {
+      "item": "esalazioni:maschera_ferro"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.maschera.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.maschera.testo"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:maschera_ferro"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

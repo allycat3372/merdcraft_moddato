@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "esalazioni:block/cristallo_sentinella"
+    },
+    "lit=true": {
+      "model": "esalazioni:block/cristallo_sentinella_acceso"
+    }
+  }
+}

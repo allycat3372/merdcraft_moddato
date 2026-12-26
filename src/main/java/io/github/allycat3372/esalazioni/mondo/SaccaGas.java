@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraftforge.common.Tags;
 
 /**
  * Chiamata una volta per ogni chunk nuovo: scava nella pietra sacche di gas
@@ -40,10 +42,21 @@ public class SaccaGas extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = contesto.level();
         RandomSource caso = contesto.random();
         BlockPos origine = contesto.origin();
+        var bioma = level.getBiome(origine);
+        if (bioma.is(BiomeTags.IS_NETHER)) {
+            return genera(level, caso, origine, TipoGas.NUBE_ELETTRICA, Config.SACCHE_NUBE_ELETTRICA.get(), 10, 115)
+                    | genera(level, caso, origine, TipoGas.NEBBIA_CORROSIVA, Config.SACCHE_NEBBIA_CORROSIVA.get(),
+                            10, 115);
+        }
+        if (bioma.is(BiomeTags.IS_END)) {
+            return genera(level, caso, origine, TipoGas.NEBBIA_ERRANTE, Config.SACCHE_NEBBIA_ERRANTE.get(), 30, 65);
+        }
         boolean fatto = genera(level, caso, origine, TipoGas.GRISU, Config.SACCHE_GRISU.get(), -32, 48);
         fatto |= genera(level, caso, origine, TipoGas.GAS_ROGGIO, Config.SACCHE_GAS_ROGGIO.get(), -60, 0);
         fatto |= genera(level, caso, origine, TipoGas.MOFETA, Config.SACCHE_MOFETA.get(), -60, 20);
         fatto |= genera(level, caso, origine, TipoGas.FUMI_NITROSI, Config.SACCHE_FUMI_NITROSI.get(), -60, -10);
+        fatto |= genera(level, caso, origine, TipoGas.GAS_SOLARE, Config.SACCHE_GAS_SOLARE.get(), 0, 64);
+        fatto |= genera(level, caso, origine, TipoGas.ELIO, Config.SACCHE_ELIO.get(), -20, 64);
         return fatto;
     }
 
@@ -103,7 +116,9 @@ public class SaccaGas extends Feature<NoneFeatureConfiguration> {
 
     /** Pietra naturale circondata da ogni lato da blocchi pieni e stabili. */
     private static boolean scavabile(WorldGenLevel level, BlockPos pos) {
-        if (!level.getBlockState(pos).is(BlockTags.BASE_STONE_OVERWORLD)) {
+        BlockState pietra = level.getBlockState(pos);
+        if (!pietra.is(BlockTags.BASE_STONE_OVERWORLD) && !pietra.is(BlockTags.BASE_STONE_NETHER)
+                && !pietra.is(Tags.Blocks.END_STONES)) {
             return false;
         }
         for (Direction lato : LATI) {

@@ -2,6 +2,9 @@
   "values": [
     "esalazioni:soffocamento_gas",
     "esalazioni:ustione_vapore",
-    "esalazioni:vapore_acido"
+    "esalazioni:vapore_acido",
+    "esalazioni:oscuria",
+    "esalazioni:nebbia_corrosiva",
+    "esalazioni:scarica"
   ]
 }

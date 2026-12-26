@@ -26,7 +26,7 @@ public class BloccoGas extends Block {
     public final TipoGas tipo;
 
     public BloccoGas(TipoGas tipo) {
-        super(BlockBehaviour.Properties.of()
+        super(proprieta(tipo)
                 .noCollission().noOcclusion().replaceable().forceSolidOff().instabreak().noLootTable()
                 .pushReaction(PushReaction.DESTROY)
                 .isValidSpawn((s, l, p, e) -> false)
@@ -36,6 +36,11 @@ public class BloccoGas extends Block {
                 .emissiveRendering((s, l, p) -> tipo.fuoco == Infiammabilita.FIAMMA));
         this.tipo = tipo;
         registerDefaultState(stateDefinition.any().setValue(CONCENTRAZIONE, MASSIMO));
+    }
+
+    private static BlockBehaviour.Properties proprieta(TipoGas tipo) {
+        BlockBehaviour.Properties p = BlockBehaviour.Properties.of();
+        return tipo.agisceDaFermo() ? p.randomTicks() : p;
     }
 
     @Override
@@ -67,6 +72,12 @@ public class BloccoGas extends Block {
     @Override
     public void tick(BlockState stato, ServerLevel level, BlockPos pos, RandomSource caso) {
         MotoGas.aggiorna(this, stato, level, pos, caso);
+    }
+
+    /** Tick casuali del gioco: danno vita ai gas fermi senza programmare nulla. */
+    @Override
+    public void randomTick(BlockState stato, ServerLevel level, BlockPos pos, RandomSource caso) {
+        Poteri.agisci(tipo, level, pos, stato.getValue(CONCENTRAZIONE), caso);
     }
 
     /** Un blocco o un liquido prende il posto del gas: a fine tick il gas si sposta lì accanto. */

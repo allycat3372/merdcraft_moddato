@@ -4,8 +4,8 @@ Mod per **Minecraft 1.20.1 (Forge)** che riempie il sottosuolo di gas: alcuni
 salgono e bruciano, altri si raccolgono in basso ed esplodono. Una torcia nel
 posto sbagliato può far saltare una galleria.
 
-Versione 0.2.0: seconda parte del progetto. Quello che arriverà dopo è in
-[docs/specifica-mod.md](docs/specifica-mod.md), le novità in [CHANGELOG.md](CHANGELOG.md).
+Versione 0.3.0: tutte e tre le parti del progetto. Per giocare leggi la
+[guida](docs/guida-gioco.md), con tutte le ricette; le novità sono in [CHANGELOG.md](CHANGELOG.md).
 
 ## Cosa c'è
 
@@ -20,8 +20,15 @@ Versione 0.2.0: seconda parte del progetto. Quello che arriverà dopo è in
 | **Vapore** | sale veloce | nasce quando l'acqua spegne la lava; scotta e svanisce |
 | **Fumi nitrosi** | scende | avvelenano; a contatto con l'acqua diventano vapore acido |
 | **Vapore acido** | sale veloce | corrode e svanisce |
+| **Oscuria** | scende | trasuda dalla bedrock al buio, sotto Y -50; ferisce; la luce la dissolve |
+| **Nube elettrica** | galleggia | Nether: lancia scariche a chi è in vista entro 5 blocchi |
+| **Nebbia corrosiva** | scende | Nether: ferisce e consuma i blocchi teneri, contenitori esclusi |
+| **Gas solare** | sale | alla luce raffina i minerali che tocca; una volta su quattro li rovina |
+| **Nebbia errante** | galleggia | End: teletrasporta entro 8 blocchi, in un punto sicuro |
+| **Elio** | sale veloce | innocuo: chi ci passa cade lentamente |
 
-Grisù, gas roggio, mofeta e fumi nitrosi si trovano in sacche chiuse nella roccia.
+Grisù, gas roggio, mofeta, fumi nitrosi, gas solare ed elio si trovano in sacche
+chiuse nella roccia dell'Overworld; le sacche di Nether ed End contengono i loro gas.
 
 - **Rilevatore di gas**: tienilo in mano, ticchetta sempre più in fretta vicino
   al gas davanti a te (fino a 8 blocchi, anche dentro la roccia).
@@ -33,6 +40,10 @@ Grisù, gas roggio, mofeta e fumi nitrosi si trovano in sacche chiuse nella rocc
   tanto. Non protegge da veleno, ustioni e acido.
 - **Lanterna a gas**: caricala con un'ampolla di grisù. Fa luce 15 per 10 minuti
   e, a differenza di una torcia, non accende il gas intorno.
+
+- **Cristallo sentinella**: blocco che si illumina se c'è gas entro 5 blocchi,
+  anche dietro un muro.
+- **Scheggia luminosa**: si lancia e accende da lontano i gas che attraversa.
 
 ### Macchine
 Il gas si misura in unità: un blocco ne contiene fino a 8, un'ampolla 4.
@@ -61,12 +72,12 @@ ampolla di grisù, la maschera di ferro con quella di stoffa.
 ## Installazione
 1. Serve Minecraft Java 1.20.1 con **Forge 47.4.16** (o un'altra versione 47.x;
    provata solo con questa).
-2. Scarica [esalazioni-0.2.0.jar](https://github.com/allycat3372/merdcraft_moddato/raw/main/scarica/esalazioni-0.2.0.jar)
+2. Scarica [esalazioni-0.3.0.jar](https://github.com/allycat3372/merdcraft_moddato/raw/main/scarica/esalazioni-0.3.0.jar)
    e mettilo nella cartella `mods`, senza scompattarlo.
 3. In multigiocatore la mod serve sia sul server sia su ogni computer.
 
-Le sacche di gas nascono solo nelle zone **non ancora esplorate**. Un mondo creato
-con la 0.1.0 si può aprire con la 0.2.0: togli il vecchio jar da `mods` e fai prima
+Le sacche di gas nascono solo nelle zone **non ancora esplorate**. I mondi creati
+con la 0.1.0 e la 0.2.0 si possono aprire con la 0.3.0: togli il vecchio jar da `mods` e fai prima
 una copia del mondo.
 
 ## Come provare i gas
@@ -93,6 +104,15 @@ Per usare gli stessi valori nei mondi nuovi, copialo in `defaultconfigs/`.
 |---|---|---|
 | `saccheGrisuPerChunk`, `saccheGasRoggioPerChunk` | 0.33 | sacche per chunk in media; 0 = nessuna |
 | `saccheMofetaPerChunk`, `saccheFumiNitrosiPerChunk` | 0.15 | come sopra |
+| `saccheGasSolarePerChunk`, `saccheElioPerChunk` | 0.08, 0.12 | come sopra |
+| `saccheNubeElettricaPerChunk`, `saccheNebbiaCorrosivaPerChunk` | 0.25, 0.2 | sacche nel Nether |
+| `saccheNebbiaErrantePerChunk` | 0.2 | sacche nell'End |
+| `oscuriaDaBedrock` | true | l'oscuria trasuda dalla bedrock vicino ai giocatori |
+| `corrosione` | true | la nebbia corrosiva consuma blocchi, solo entro 24 blocchi da un giocatore; vale anche `mobGriefing` |
+| `raffinazioneSolare` | true | il gas solare trasforma i minerali |
+| `mineraliRovinati` | 0.25 | probabilità che il minerale vada perso |
+| `dannoScarica` | 2.0 | danno di una scarica (2 = un cuore); 0 = nessuna scarica |
+| `teletrasporto` | true | la nebbia errante sposta chi ci entra |
 | `polverePerMinerale` | 4 | unità di polvere per minerale di carbone rotto; 0 = nessuna |
 | `vaporeDaLava` | true | l'acqua che spegne la lava produce vapore |
 | `potenza` | 2.0 | forza di base delle esplosioni; la polvere di carbone vale una volta e mezza |
@@ -103,17 +123,23 @@ Per usare gli stessi valori nei mondi nuovi, copialo in `defaultconfigs/`.
 | `unitaPerCiclo` | 8 | gas spostato da ogni macchina ogni mezzo secondo |
 | `sovrapressione` | false | se `true`, una pompa bloccata per 30 secondi esplode |
 | `aggiornamentiGasPerTick` | 512 | blocchi di gas mossi al massimo per tick; abbassalo se il server rallenta |
+| `millisecondiGasPerTick` | 8 | tempo massimo per i gas in ogni tick (che ne dura 50) |
 
 I pacchetti dati possono cambiare che cosa accende il gas (tag di blocchi
-`esalazioni:inneschi`), quali luci spegne la mofeta (`esalazioni:spenti_dalla_mofeta`) e chi è immune (tag di creature `esalazioni:immuni_al_gas`).
+`esalazioni:inneschi`), quali luci spegne la mofeta
+(`esalazioni:spenti_dalla_mofeta`), quali blocchi reggono la nebbia corrosiva
+(`esalazioni:resiste_alla_corrosione`) e chi è immune (tag di creature `esalazioni:immuni_al_gas`).
 
 ## Limiti noti
 - Un blocco o l'acqua messi sul gas lo spingono nelle celle libere vicine; se non
-  c'è posto entro 5 blocchi il gas va perso. I pistoni lo cancellano ancora.
+  c'è posto entro 5 blocchi il gas va perso. Lo stesso vale per i pistoni.
 - A riposo il gas può restare in leggero pendio invece che perfettamente piatto,
   quindi una pompa può fermarsi poco prima di aver riempito una stanza.
 - All'aperto ogni gas che sale o scende si disperde un po' alla volta.
 - Una rete lavora con al massimo 512 tubi.
+- Nube elettrica, nebbia corrosiva e gas solare da fermi agiscono con i "tick
+  casuali": con la regola di gioco `randomTickSpeed` a 0 si fermano quasi del tutto.
+- Nessuna integrazione dedicata con JEI: le ricette sono normali ricette da banco.
 
 ## Compilare
 Serve un **JDK 17**. Al primo avvio si scarica molto materiale: ci vuole pazienza.

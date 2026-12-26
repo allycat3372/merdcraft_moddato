@@ -23,6 +23,39 @@ GAS = [
     ("vapore", "Vapore", "Steam", True),
     ("fumi_nitrosi", "Fumi nitrosi", "Nitrous Fumes", True),
     ("vapore_acido", "Vapore acido", "Acid Vapor", True),
+    ("oscuria", "Oscuria", "Murk", True),
+    ("nube_elettrica", "Nube elettrica", "Electric Cloud", True),
+    ("nebbia_corrosiva", "Nebbia corrosiva", "Corrosive Mist", True),
+    ("gas_solare", "Gas solare", "Solar Gas", True),
+    ("nebbia_errante", "Nebbia errante", "Wandering Mist", True),
+    ("elio", "Elio", "Helium", True),
+]
+TUTTE_LE_AMPOLLE = [f"ampolla_{g[0]}" for g in GAS if g[3]]
+# id, genitore, icona, titolo it/en, descrizione it/en, oggetti (tutti o uno solo), tipo di riquadro
+AVANZAMENTI = [
+    ("radice", None, "rilevatore", "Esalazioni", "Esalazioni", "Sotto terra l'aria non è sempre aria",
+     "Underground, air is not always air", ("uno", ["rilevatore", "maschera_stoffa"] + TUTTE_LE_AMPOLLE), "task"),
+    ("ampolla", "radice", "ampolla_grisu", "Genio della bottiglia", "Genie in a Bottle",
+     "Raccogli un gas con una bottiglia di vetro", "Collect a gas with a glass bottle",
+     ("uno", TUTTE_LE_AMPOLLE), "task"),
+    ("maschera", "radice", "maschera_ferro", "Respira pure", "Breathe Easy", "Costruisci una maschera di ferro",
+     "Craft an iron mask", ("uno", ["maschera_ferro"]), "task"),
+    ("sentinella", "radice", "cristallo_sentinella", "Canarino di cristallo", "Crystal Canary",
+     "Costruisci un cristallo sentinella", "Craft a sentinel crystal", ("uno", ["cristallo_sentinella"]), "task"),
+    ("scheggia", "ampolla", "scheggia_luminosa", "A distanza di sicurezza", "At a Safe Distance",
+     "Costruisci una scheggia luminosa: accende i gas da lontano", "Craft a glowing shard: it ignites gases from afar",
+     ("uno", ["scheggia_luminosa"]), "task"),
+    ("impianto", "ampolla", "pompa", "Sotto pressione", "Under Pressure",
+     "Procurati tubo, pompa e serbatoio", "Get a pipe, a pump and a tank",
+     ("tutti", ["tubo", "pompa", "serbatoio"]), "task"),
+    ("forno", "impianto", "forno_gas", "Cucina a gas", "Cooking with Gas", "Costruisci un forno a gas",
+     "Craft a gas furnace", ("uno", ["forno_gas"]), "goal"),
+    ("nether", "ampolla", "ampolla_nube_elettrica", "Aria di tempesta", "Storm in a Flask",
+     "Imbottiglia un gas del Nether", "Bottle a gas from the Nether",
+     ("uno", ["ampolla_nube_elettrica", "ampolla_nebbia_corrosiva"]), "goal"),
+    ("collezione", "nether", "ampolla_nebbia_errante", "Collezione rarefatta", "Rarefied Collection",
+     "Tieni nell'inventario un'ampolla di ogni gas", "Hold a flask of every gas at once",
+     ("tutti", TUTTE_LE_AMPOLLE), "challenge"),
 ]
 SPIE = {"ferma": (92, 96, 104, 255), "attiva": (96, 226, 110, 255), "ostruita": (236, 74, 52, 255)}
 
@@ -161,6 +194,26 @@ def texture_oggetti():
                       "n": (74, 72, 72, 255), "N": (38, 37, 38, 255)})
 
 
+    da_disegno("scheggia_luminosa", """
+................
+............ww..
+...........wYYw.
+..........wYLYw.
+.........wYLYYw.
+........wYLYYw..
+.......wYLYYw...
+......wYLYYo....
+.....wYLYYo.....
+....wYLYYo......
+....wLYYo.......
+...wYYYo........
+...wYYo.........
+...woo..........
+................
+................""", {"w": (255, 250, 214, 255), "Y": (255, 214, 92, 255), "L": (255, 255, 255, 255),
+                      "o": (206, 138, 44, 255)})
+
+
 def texture_armatura():
     """Strato 64x32 dell'elmo: benda sulla parte bassa del viso e laccio intorno alla testa."""
     img = [[VUOTO] * 64 for _ in range(32)]
@@ -271,6 +324,23 @@ def texture_macchine():
                 img[12][x] = (214, 240, 255, 255)
             else:
                 img[12][x] = (84, 88, 96, 255)
+        blocco(nome, img)
+
+    # Cristallo sentinella: 16x16 divisa in cristallo (sinistra) e base di pietra levigata (destra).
+    for nome, acceso in (("cristallo_sentinella", False), ("cristallo_sentinella_acceso", True)):
+        caso = random.Random(61)
+        img = []
+        for y in range(16):
+            img.append([])
+            for x in range(16):
+                t = caso.randint(-6, 6)
+                if y >= 12:
+                    c = (92 + t, 88 + t, 104 + t)
+                else:
+                    faccia = 34 if (x + y) % 6 < 2 else -20 if (x - y) % 7 == 0 else 0
+                    base = (150, 255, 226) if acceso else (74, 112, 122)
+                    c = tuple(max(0, min(255, b + faccia + t)) for b in base)
+                img[-1].append(c + (255,))
         blocco(nome, img)
 
     # Lanterna: rispetta le zone usate dal modello di lanterna del gioco.
@@ -402,7 +472,7 @@ def modelli():
                    {"parent": "minecraft:item/generated", "textures": {
                        "layer0": "esalazioni:item/ampolla_gas", "layer1": "esalazioni:item/ampolla"}})
     modelli_macchine()
-    for nome in ("rilevatore", "maschera_stoffa", "maschera_ferro", "lanterna_gas"):
+    for nome in ("rilevatore", "maschera_stoffa", "maschera_ferro", "lanterna_gas", "scheggia_luminosa"):
         scrivi(ASSETS / f"models/item/{nome}.json",
                {"parent": "minecraft:item/generated", "textures": {"layer0": f"esalazioni:item/{nome}"}})
     scrivi(ASSETS / "sounds.json", {"rilevatore.tic": {
@@ -500,6 +570,23 @@ def modelli_macchine():
         for lato in lati for acceso in (False, True)}})
     oggetto("forno_gas", "forno_gas")
 
+    # Cristallo sentinella: base bassa e larga, prisma, punta.
+    def lati_di(uv, testa, taglio=()):
+        return {l: {"texture": "#c", "uv": testa if l in ("up", "down") else uv,
+                    **({"cullface": l} if l in taglio else {})} for l in lati + ("up", "down")}
+    for acceso in (False, True):
+        coda = "_acceso" if acceso else ""
+        luce = {"shade": False} if acceso else {}
+        modello(f"cristallo_sentinella{coda}", {"parent": "minecraft:block/block", "textures": {
+            "c": B + f"cristallo_sentinella{coda}", "particle": "#c"}, "elements": [
+            {"from": [3, 0, 3], "to": [13, 3, 13], "faces": lati_di([3, 13, 13, 16], [3, 12, 13, 16], ("down",))},
+            {"from": [5, 3, 5], "to": [11, 11, 11], "faces": lati_di([5, 3, 11, 11], [5, 3, 11, 9]), **luce},
+            {"from": [6.5, 11, 6.5], "to": [9.5, 14, 9.5], "faces": lati_di([6, 0, 9, 3], [6, 0, 9, 3]), **luce}]})
+    scrivi(ASSETS / "blockstates/cristallo_sentinella.json", {"variants": {
+        f"lit={str(a).lower()}": {"model": B + "cristallo_sentinella" + ("_acceso" if a else "")}
+        for a in (False, True)}})
+    oggetto("cristallo_sentinella", "cristallo_sentinella")
+
 
 def testi():
     it, en = {}, {}
@@ -529,7 +616,15 @@ def testi():
             ("ustione_vapore", "è finito lesso nel vapore", "was steamed",
              "è finito lesso nel vapore durante uno scontro con", "was steamed whilst fighting"),
             ("vapore_acido", "si è sciolto nel vapore acido", "dissolved in acid vapor",
-             "si è sciolto nel vapore acido durante uno scontro con", "dissolved in acid vapor whilst fighting")):
+             "si è sciolto nel vapore acido durante uno scontro con", "dissolved in acid vapor whilst fighting"),
+            ("oscuria", "è svanito nell'oscuria", "faded into the murk",
+             "è svanito nell'oscuria durante uno scontro con", "faded into the murk whilst fighting"),
+            ("nebbia_corrosiva", "è stato consumato dalla nebbia corrosiva", "was eaten away by corrosive mist",
+             "è stato consumato dalla nebbia corrosiva durante uno scontro con",
+             "was eaten away by corrosive mist whilst fighting"),
+            ("scarica", "ha preso la scossa da una nube elettrica", "was shocked by an electric cloud",
+             "ha preso la scossa da una nube elettrica durante uno scontro con",
+             "was shocked by an electric cloud whilst fighting")):
         voce(f"death.attack.esalazioni.{id_}", f"%1$s {ita}", f"%1$s {ing}")
         voce(f"death.attack.esalazioni.{id_}.player", f"%1$s {ita2} %2$s", f"%1$s {ing2} %2$s")
     voce("item.esalazioni.maschera_ferro", "Maschera di ferro", "Iron Mask")
@@ -539,8 +634,16 @@ def testi():
     for id_, ita, ing in (("tubo", "Tubo del gas", "Gas Pipe"), ("pompa", "Pompa del gas", "Gas Pump"),
                           ("aspiratore", "Aspiratore", "Gas Extractor"), ("serbatoio", "Serbatoio", "Gas Tank"),
                           ("lanterna_gas", "Lanterna a gas", "Gas Lantern"),
-                          ("forno_gas", "Forno a gas", "Gas Furnace")):
+                          ("forno_gas", "Forno a gas", "Gas Furnace"),
+                          ("cristallo_sentinella", "Cristallo sentinella", "Sentinel Crystal")):
         voce(f"block.esalazioni.{id_}", ita, ing)
+    voce("item.esalazioni.scheggia_luminosa", "Scheggia luminosa", "Glowing Shard")
+    voce("item.esalazioni.scheggia_luminosa.aiuto", "Da lanciare: accende i gas da lontano",
+         "Throw it to ignite gases from a distance")
+    voce("entity.esalazioni.scheggia_luminosa", "Scheggia luminosa", "Glowing Shard")
+    for id_, _, _, ita, ing, ita2, ing2, _, _ in AVANZAMENTI:
+        voce(f"advancements.esalazioni.{id_}.titolo", ita, ing)
+        voce(f"advancements.esalazioni.{id_}.testo", ita2, ing2)
     M = "messaggio.esalazioni."
     voce(M + "vuoto", "Vuoto", "Empty")
     voce(M + "contenuto", "%1$s: %2$s/%3$s", "%1$s: %2$s/%3$s")
@@ -572,6 +675,26 @@ def ricetta(nome, categoria, schema, chiavi, sblocco, quanti=1):
         "rewards": {"recipes": [oggetto]}})
 
 
+def avanzamenti():
+    for id_, genitore, icona, _, _, _, _, (quali, oggetti), riquadro_ in AVANZAMENTI:
+        def possiede(nomi):
+            return {"trigger": "minecraft:inventory_changed",
+                    "conditions": {"items": [{"items": [f"esalazioni:{n}" for n in nomi]}]}}
+        # "tutti": un solo criterio con tutte le voci, cioè averli insieme nell'inventario.
+        criterio = possiede(oggetti) if quali == "uno" else {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {"items": [{"items": [f"esalazioni:{n}"]} for n in oggetti]}}
+        scrivi(DATI / f"esalazioni/advancements/{id_}.json", {
+            **({"parent": f"esalazioni:{genitore}"} if genitore else {}),
+            "display": {"icon": {"item": f"esalazioni:{icona}"},
+                        "title": {"translate": f"advancements.esalazioni.{id_}.titolo"},
+                        "description": {"translate": f"advancements.esalazioni.{id_}.testo"},
+                        "frame": riquadro_,
+                        **({} if genitore else {"background": "esalazioni:textures/block/forno_gas_lato.png",
+                                                "show_toast": False, "announce_to_chat": False})},
+            "criteria": {"oggetti": criterio}})
+
+
 def dati():
     ricetta("rilevatore", "equipment", [" A ", "RCR", "RPR"], {
         "A": {"item": "minecraft:amethyst_shard"}, "R": {"tag": "forge:ingots/copper"},
@@ -599,7 +722,14 @@ def dati():
         {"items": ["esalazioni:maschera_stoffa"]})
     ricetta("forno_gas", "misc", ["FFF", "FXF", "FTF"], {
         "F": ferro, "X": {"item": "minecraft:furnace"}, "T": tubo}, ha_tubo)
-    macchine = ["tubo", "pompa", "aspiratore", "serbatoio", "lanterna_gas", "forno_gas"]
+    ricetta("cristallo_sentinella", "redstone", [" A ", "AGA", "RPR"], {
+        "A": {"item": "minecraft:amethyst_shard"}, "G": {"tag": "forge:dusts/glowstone"}, "R": rame,
+        "P": polvere}, {"items": ["minecraft:amethyst_shard"]})
+    ricetta("scheggia_luminosa", "equipment", ["G", "A", "F"], {
+        "G": {"tag": "forge:dusts/glowstone"}, "A": {"item": "minecraft:amethyst_shard"},
+        "F": {"item": "minecraft:flint"}}, {"items": ["minecraft:amethyst_shard"]}, 4)
+    avanzamenti()
+    macchine = ["tubo", "pompa", "aspiratore", "serbatoio", "lanterna_gas", "forno_gas", "cristallo_sentinella"]
     for nome in macchine:
         voce = {"type": "minecraft:item", "name": f"esalazioni:{nome}"}
         if nome == "serbatoio":  # il contenuto resta nell'oggetto
@@ -610,7 +740,12 @@ def dati():
     scrivi(DATI / "minecraft/tags/blocks/mineable/pickaxe.json", {"values": [f"esalazioni:{n}" for n in macchine]})
     scrivi(DATI / "esalazioni/tags/blocks/spenti_dalla_mofeta.json", {"values": [
         "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch"]})
-    for danno in ("ustione_vapore", "vapore_acido"):
+    # Il vetro e il metallo tengono: senza un contenitore la nebbia sarebbe ingestibile.
+    scrivi(DATI / "esalazioni/tags/blocks/resiste_alla_corrosione.json", {"values": [
+        "#forge:glass", "#forge:glass_panes", "#minecraft:beds", "#minecraft:doors", "#minecraft:shulker_boxes",
+        "#minecraft:rails", "minecraft:redstone_wire", "minecraft:nether_wart", "esalazioni:cristallo_sentinella",
+        "esalazioni:tubo"]})
+    for danno in ("ustione_vapore", "vapore_acido", "oscuria", "nebbia_corrosiva", "scarica"):
         scrivi(DATI / f"esalazioni/damage_type/{danno}.json",
                {"message_id": f"esalazioni.{danno}", "scaling": "never", "exhaustion": 0.1})
     scrivi(DATI / "minecraft/tags/damage_type/is_fire.json", {"values": ["esalazioni:ustione_vapore"]})
@@ -625,14 +760,17 @@ def dati():
            {"message_id": "esalazioni.soffocamento_gas", "scaling": "never", "exhaustion": 0.0})
     scrivi(DATI / "minecraft/tags/damage_type/bypasses_armor.json", {"values": ["esalazioni:soffocamento_gas"]})
     scrivi(DATI / "minecraft/tags/damage_type/no_impact.json", {"values": [
-        "esalazioni:soffocamento_gas", "esalazioni:ustione_vapore", "esalazioni:vapore_acido"]})
+        "esalazioni:soffocamento_gas", "esalazioni:ustione_vapore", "esalazioni:vapore_acido",
+        "esalazioni:oscuria", "esalazioni:nebbia_corrosiva", "esalazioni:scarica"]})
+    scrivi(DATI / "minecraft/tags/damage_type/is_lightning.json", {"values": ["esalazioni:scarica"]})
     scrivi(DATI / "esalazioni/worldgen/configured_feature/sacca_gas.json",
            {"type": "esalazioni:sacca_gas", "config": {}})
     scrivi(DATI / "esalazioni/worldgen/placed_feature/sacca_gas.json",
            {"feature": "esalazioni:sacca_gas", "placement": []})
-    scrivi(DATI / "esalazioni/forge/biome_modifier/sacca_gas.json",
-           {"type": "forge:add_features", "biomes": "#minecraft:is_overworld",
-            "features": "esalazioni:sacca_gas", "step": "top_layer_modification"})
+    for coda, dove in (("", "overworld"), ("_nether", "nether"), ("_end", "end")):
+        scrivi(DATI / f"esalazioni/forge/biome_modifier/sacca_gas{coda}.json",
+               {"type": "forge:add_features", "biomes": f"#minecraft:is_{dove}",
+                "features": "esalazioni:sacca_gas", "step": "top_layer_modification"})
     (RADICE / "src/main/resources/pack.mcmeta").write_text(json.dumps(
         {"pack": {"description": "Esalazioni", "pack_format": 15}}, indent=2) + "\n")
 

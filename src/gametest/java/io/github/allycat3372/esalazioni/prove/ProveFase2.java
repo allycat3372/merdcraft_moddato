@@ -56,7 +56,7 @@ public class ProveFase2 {
 
     // --- Attrezzi ---
 
-    private static ServerPlayer giocatore(GameTestHelper t, ItemStack inMano) {
+    static ServerPlayer giocatore(GameTestHelper t, ItemStack inMano) {
         ServerPlayer g = FakePlayerFactory.getMinecraft(t.getLevel());
         g.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         g.getInventory().clearContent();

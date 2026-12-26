@@ -1,5 +1,19 @@
 # Novità
 
+## 0.3.0 — 2026-12-26
+Terza parte (Fase 3).
+
+- Sei gas nuovi: oscuria (dalla bedrock), nube elettrica e nebbia corrosiva
+  (Nether), nebbia errante (End), gas solare ed elio (Overworld).
+- Cristallo sentinella, che si illumina vicino al gas, e scheggia luminosa da
+  lanciare, che lo accende.
+- Nove avanzamenti e una guida per giocatori in `docs/guida-gioco.md`.
+- Opzioni per spegnere corrosione, teletrasporto, scariche, raffinazione e oscuria.
+- Corretto: i pistoni spostano il gas invece di cancellarlo.
+- Corretto: il gas già innescato resta fermo finché non esplode, così la fiamma non lo perde.
+- Prestazioni: tempo massimo per tick dedicato ai gas (`millisecondiGasPerTick`).
+- I mondi della 0.1.0 e della 0.2.0 si aprono senza perdere nulla.
+
 ## 0.2.0 — 2026-12-26
 Seconda parte (Fase 2).
 

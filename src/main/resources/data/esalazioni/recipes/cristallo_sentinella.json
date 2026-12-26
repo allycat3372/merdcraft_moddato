@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " A ",
+    "AGA",
+    "RPR"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "tag": "forge:dusts/glowstone"
+    },
+    "R": {
+      "tag": "forge:ingots/copper"
+    },
+    "P": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "esalazioni:cristallo_sentinella"
+  }
+}

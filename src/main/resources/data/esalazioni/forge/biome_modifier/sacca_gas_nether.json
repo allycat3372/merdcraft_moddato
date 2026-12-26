@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "esalazioni:sacca_gas",
+  "step": "top_layer_modification"
+}

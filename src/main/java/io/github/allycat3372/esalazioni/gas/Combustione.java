@@ -74,6 +74,12 @@ public final class Combustione {
         return true;
     }
 
+    /** Vero se il gas nella cella sta per esplodere: fino ad allora resta fermo, o la fiamma lo perderebbe. */
+    static boolean innescato(ServerLevel level, BlockPos pos) {
+        Set<BlockPos> coda = CODE.get(level);
+        return coda != null && coda.contains(pos);
+    }
+
     /** La fiamma passa al gas a contatto. */
     static void propaga(ServerLevel level, BlockPos pos) {
         for (Direction lato : LATI) {

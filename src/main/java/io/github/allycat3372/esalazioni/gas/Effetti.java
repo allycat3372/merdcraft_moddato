@@ -38,6 +38,10 @@ public final class Effetti {
             Registries.DAMAGE_TYPE, new ResourceLocation(Esalazioni.MODID, "ustione_vapore"));
     private static final ResourceKey<DamageType> ACIDO = ResourceKey.create(
             Registries.DAMAGE_TYPE, new ResourceLocation(Esalazioni.MODID, "vapore_acido"));
+    private static final ResourceKey<DamageType> OSCURITA = ResourceKey.create(
+            Registries.DAMAGE_TYPE, new ResourceLocation(Esalazioni.MODID, "oscuria"));
+    private static final ResourceKey<DamageType> CORROSIONE = ResourceKey.create(
+            Registries.DAMAGE_TYPE, new ResourceLocation(Esalazioni.MODID, "nebbia_corrosiva"));
 
     private static final int DURATA_EFFETTO = 60;
 
@@ -106,6 +110,7 @@ public final class Effetti {
         if (creatura.level().isClientSide || creatura.tickCount % 10 != 0) {
             return;
         }
+        Teletrasporto.prova(creatura);
         TipoGas tipo = gasAgliOcchi(creatura);
         if (tipo == null || immune(creatura)) {
             return;
@@ -128,17 +133,29 @@ public final class Effetti {
         }
     }
 
-    /** Chiamato a ogni tick per chi tocca un gas che scotta o corrode. */
+    /** Chiamato a ogni tick per chi tocca un gas che scotta, corrode o sostiene. */
     static void contatto(TipoGas.Contatto contatto, Level level, Entity entita) {
         if (contatto == TipoGas.Contatto.FUOCO) {
             if (!entita.fireImmune()) {
                 entita.setSecondsOnFire(3);
                 entita.hurt(level.damageSources().inFire(), 1.0F);
             }
+        } else if (contatto == TipoGas.Contatto.LEGGEREZZA) {
+            // Dura poco dopo esserne usciti; si rinnova solo quando sta per finire.
+            if (entita instanceof LivingEntity creatura && !creatura.isSpectator()) {
+                MobEffectInstance attuale = creatura.getEffect(MobEffects.SLOW_FALLING);
+                if (attuale == null || attuale.endsWithin(10)) {
+                    creatura.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, true, false));
+                }
+            }
         } else if (entita instanceof LivingEntity creatura && creatura.tickCount % 20 == 0
                 && Config.DANNI_DA_CONTATTO.get() && !immune(creatura)) {
             if (contatto == TipoGas.Contatto.ACIDO) {
                 creatura.hurt(danno(level, ACIDO), 2.0F);
+            } else if (contatto == TipoGas.Contatto.CORROSIONE) {
+                creatura.hurt(danno(level, CORROSIONE), 2.0F);
+            } else if (contatto == TipoGas.Contatto.OSCURITA) {
+                creatura.hurt(danno(level, OSCURITA), 2.0F);
             } else if (!creatura.fireImmune()) {
                 creatura.hurt(danno(level, USTIONE), 1.0F);
             }

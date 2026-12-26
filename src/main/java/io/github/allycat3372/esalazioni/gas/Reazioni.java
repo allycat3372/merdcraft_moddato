@@ -28,11 +28,18 @@ public final class Reazioni {
     private static final int VAPORE_PER_LAVA = 4;
     private static final Direction[] LATI = Direction.values();
 
+    /** Oltre questa luce l'oscuria svanisce. */
+    public static final int LUCE_CHE_DISSOLVE = 7;
+
     private Reazioni() {
     }
 
     /** Vero se il gas nella cella è diventato qualcos'altro. */
     static boolean reagisci(TipoGas tipo, ServerLevel level, BlockPos pos, int quantita) {
+        if (tipo == TipoGas.OSCURIA && level.getMaxLocalRawBrightness(pos) > LUCE_CHE_DISSOLVE) {
+            MotoGas.scrivi(level, pos, MotoGas.blocco(tipo), Math.max(0, quantita - 2));
+            return true;
+        }
         if (tipo != TipoGas.MOFETA && tipo != TipoGas.FUMI_NITROSI) {
             return false;
         }

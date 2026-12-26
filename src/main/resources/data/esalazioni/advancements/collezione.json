@@ -1,0 +1,94 @@
+{
+  "parent": "esalazioni:nether",
+  "display": {
+    "icon": {
+      "item": "esalazioni:ampolla_nebbia_errante"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.collezione.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.collezione.testo"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:ampolla_grisu"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_gas_roggio"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_fumo"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_polvere_carbone"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_mofeta"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_vapore"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_fumi_nitrosi"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_vapore_acido"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_oscuria"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_nube_elettrica"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_nebbia_corrosiva"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_gas_solare"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_nebbia_errante"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:ampolla_elio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

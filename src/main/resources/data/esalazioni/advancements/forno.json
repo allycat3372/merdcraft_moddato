@@ -1,0 +1,29 @@
+{
+  "parent": "esalazioni:impianto",
+  "display": {
+    "icon": {
+      "item": "esalazioni:forno_gas"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.forno.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.forno.testo"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:forno_gas"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

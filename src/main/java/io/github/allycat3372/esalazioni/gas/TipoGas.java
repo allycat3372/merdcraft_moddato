@@ -16,10 +16,16 @@ public enum TipoGas {
     MOFETA(          "mofeta",          0x35323F,   3,  8, Infiammabilita.NESSUNA,      0,    4.0F, false, true,  false, 0, Contatto.NESSUNO),
     VAPORE(          "vapore",          0xE6EEF2,  -4,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 3, Contatto.USTIONE),
     FUMI_NITROSI(    "fumi_nitrosi",    0xB5722A,   2,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, true,  0, Contatto.NESSUNO),
-    VAPORE_ACIDO(    "vapore_acido",    0xC4D644,  -5,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 4, Contatto.ACIDO);
+    VAPORE_ACIDO(    "vapore_acido",    0xC4D644,  -5,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 4, Contatto.ACIDO),
+    OSCURIA(         "oscuria",         0x1A1226,   5, 10, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 40, Contatto.OSCURITA),
+    NUBE_ELETTRICA(  "nube_elettrica",  0x7C8CE8,   0,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 0, Contatto.NESSUNO),
+    NEBBIA_CORROSIVA("nebbia_corrosiva",0x7FA63A,   4,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 0, Contatto.CORROSIONE),
+    GAS_SOLARE(      "gas_solare",      0xFFE27A,  -1,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 0, Contatto.NESSUNO),
+    NEBBIA_ERRANTE(  "nebbia_errante",  0xB07AD8,   0,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 0, Contatto.NESSUNO),
+    ELIO(            "elio",            0xF4D9E6,  -6,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 0, Contatto.LEGGEREZZA);
 
     /** Che cosa fa il gas a chi lo tocca, anche senza respirarlo. */
-    public enum Contatto { NESSUNO, FUOCO, USTIONE, ACIDO }
+    public enum Contatto { NESSUNO, FUOCO, USTIONE, ACIDO, OSCURITA, CORROSIONE, LEGGEREZZA }
 
     public enum Infiammabilita {
         NESSUNA, INFIAMMABILE, ESPLOSIVO,
@@ -65,6 +71,11 @@ public enum TipoGas {
         this.avvelena = avvelena;
         this.dissipazione = dissipazione;
         this.contatto = contatto;
+    }
+
+    /** Vero per i gas che ogni tanto agiscono anche da fermi (vedi {@link Poteri}). */
+    public boolean agisceDaFermo() {
+        return this == NUBE_ELETTRICA || this == NEBBIA_CORROSIVA || this == GAS_SOLARE;
     }
 
     /** Direzione verticale in cui il gas tende ad andare, oppure null se galleggia. */

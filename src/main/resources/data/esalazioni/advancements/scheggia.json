@@ -1,0 +1,29 @@
+{
+  "parent": "esalazioni:ampolla",
+  "display": {
+    "icon": {
+      "item": "esalazioni:scheggia_luminosa"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.scheggia.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.scheggia.testo"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:scheggia_luminosa"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

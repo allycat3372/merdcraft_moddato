@@ -72,6 +72,11 @@ dependencies {
 
 }
 
+// Le prove partono sempre da un mondo vuoto: i resti del giro precedente le falserebbero.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete file('run/gametest/world') }
+}
+
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
             minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,

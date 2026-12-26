@@ -1,0 +1,39 @@
+{
+  "parent": "esalazioni:ampolla",
+  "display": {
+    "icon": {
+      "item": "esalazioni:pompa"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.impianto.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.impianto.testo"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:tubo"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:pompa"
+            ]
+          },
+          {
+            "items": [
+              "esalazioni:serbatoio"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "esalazioni:radice",
+  "display": {
+    "icon": {
+      "item": "esalazioni:cristallo_sentinella"
+    },
+    "title": {
+      "translate": "advancements.esalazioni.sentinella.titolo"
+    },
+    "description": {
+      "translate": "advancements.esalazioni.sentinella.testo"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oggetti": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:cristallo_sentinella"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

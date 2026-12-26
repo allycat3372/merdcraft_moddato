@@ -12,6 +12,8 @@ import io.github.allycat3372.esalazioni.gas.TipoGas;
 import io.github.allycat3372.esalazioni.mondo.SaccaGas;
 import io.github.allycat3372.esalazioni.oggetti.Ampolla;
 import io.github.allycat3372.esalazioni.oggetti.Rilevatore;
+import java.lang.management.GarbageCollectorMXBean;
+import java.lang.management.ManagementFactory;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -282,8 +284,8 @@ public class ProveGas {
         Misure.azzera();
         Combustione.accendi(t.getLevel(), t.absolutePos(new BlockPos(1, 1, 1)));
         t.runAfterDelay(200, () -> {
-            LOG.info("MISURA 512 blocchi di gas roggio: {} esplosioni, al massimo {} per tick, tick peggiore {} ms",
-                    Misure.esplosioni, Misure.massimoPerTick, Misure.peggiore / 1_000_000);
+            LOG.info("MISURA 512 blocchi di gas roggio: {} esplosioni, al massimo {} per tick, tick peggiore {} ms ({})",
+                    Misure.esplosioni, Misure.massimoPerTick, Misure.peggiore / 1_000_000, Misure.nelPeggiore);
             uguale(t, "gas roggio non esploso", 0, somma(t, TipoGas.GAS_ROGGIO, 0, 12));
             vero(t, "troppe esplosioni in un tick: " + Misure.massimoPerTick, Misure.massimoPerTick <= 4);
             vero(t, "tick troppo lungo", Misure.peggiore < 1_000_000_000L);
@@ -324,8 +326,8 @@ public class ProveGas {
         riempi(t, TipoGas.GRISU, 0, 0, 0, 12, 11, 12);
         t.runAfterDelay(100, () -> {
             double media = Misure.totale / 1e6 / Math.max(1, Misure.tick);
-            LOG.info("MISURA 2028 blocchi di grisù in moto: media {} ms per tick, peggiore {} ms",
-                    String.format("%.2f", media), Misure.peggiore / 1_000_000);
+            LOG.info("MISURA 2028 blocchi di grisù in moto: media {} ms per tick, peggiore {} ms ({})",
+                    String.format("%.2f", media), Misure.peggiore / 1_000_000, Misure.nelPeggiore);
             vero(t, "media oltre 50 ms: " + media, media < 50);
             for (BlockPos p : BlockPos.betweenClosed(-12, 0, -12, 24, 60, 24)) {
                 if (t.getBlockState(p).getBlock() instanceof BloccoGas) {
@@ -485,11 +487,27 @@ public class ProveGas {
         static long totale;
         private static int inQuestoTick;
         private static long inizio;
+        private static long puliziaPrima;
+        private static long processorePrima;
+        static String nelPeggiore;
 
         static void azzera() {
             esplosioni = massimoPerTick = tick = inQuestoTick = 0;
             peggiore = totale = 0;
             inizio = System.nanoTime();
+            puliziaPrima = pulizia();
+            nelPeggiore = "";
+        }
+
+        /** Tempo di processore usato davvero: se è molto meno della durata, il computer era occupato altrove. */
+        private static long processore() {
+            return ManagementFactory.getThreadMXBean().getCurrentThreadCpuTime();
+        }
+
+        /** Millisecondi passati finora da Java a liberare memoria: aiuta a capire da dove viene un picco. */
+        private static long pulizia() {
+            return ManagementFactory.getGarbageCollectorMXBeans().stream()
+                    .mapToLong(GarbageCollectorMXBean::getCollectionTime).sum();
         }
 
         @SubscribeEvent
@@ -502,12 +520,19 @@ public class ProveGas {
         public static void tick(TickEvent.ServerTickEvent evento) {
             if (evento.phase == TickEvent.Phase.START) {
                 inizio = System.nanoTime();
+                puliziaPrima = pulizia();
+                processorePrima = processore();
                 inQuestoTick = 0;
             } else {
                 long durata = System.nanoTime() - inizio;
                 tick++;
                 totale += durata;
-                peggiore = Math.max(peggiore, durata);
+                if (durata > peggiore) {
+                    peggiore = durata;
+                    nelPeggiore = String.format("tick %d: %.1f ms di gas, %.1f ms di processore, %d ms di pulizia della memoria",
+                            tick, MotoGas.nanosecondiUltimoTick(evento.getServer().overworld()) / 1e6,
+                            (processore() - processorePrima) / 1e6, pulizia() - puliziaPrima);
+                }
             }
         }
     }

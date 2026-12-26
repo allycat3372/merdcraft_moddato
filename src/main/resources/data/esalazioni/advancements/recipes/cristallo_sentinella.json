@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ha_ingrediente": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:amethyst_shard"
+            ]
+          }
+        ]
+      }
+    },
+    "ha_ricetta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "esalazioni:cristallo_sentinella"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ha_ingrediente",
+      "ha_ricetta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "esalazioni:cristallo_sentinella"
+    ]
+  }
+}

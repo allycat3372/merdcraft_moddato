@@ -7,7 +7,9 @@ import io.github.allycat3372.esalazioni.gas.TipoGas;
 import io.github.allycat3372.esalazioni.macchine.SerbatoioEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -25,6 +27,12 @@ public final class ClientEsalazioni {
     @SubscribeEvent
     public static void avvio(FMLClientSetupEvent evento) {
         evento.enqueueWork(() -> MenuScreens.register(Registri.FORNO_MENU.get(), SchermataFornoGas::new));
+    }
+
+    @SubscribeEvent
+    public static void creature(EntityRenderersEvent.RegisterRenderers evento) {
+        evento.registerEntityRenderer(Registri.SCHEGGIA_ENTITY.get(),
+                contesto -> new ThrownItemRenderer<>(contesto, 1.0F, true)); // sempre luminosa
     }
 
     @SubscribeEvent
