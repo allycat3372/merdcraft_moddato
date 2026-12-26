@@ -28,7 +28,8 @@ Le ricette compaiono nel libro quando si raccoglie rame o lana.
 ## Installazione
 1. Serve Minecraft Java 1.20.1 con **Forge 47.4.16** (o un'altra versione 47.x;
    provata solo con questa).
-2. Metti `esalazioni-0.1.0.jar` nella cartella `mods`.
+2. Scarica [esalazioni-0.1.0.jar](https://github.com/allycat3372/merdcraft_moddato/raw/main/scarica/esalazioni-0.1.0.jar)
+   e mettilo nella cartella `mods`, senza scompattarlo.
 3. In multigiocatore la mod serve sia sul server sia su ogni computer.
 
 Le sacche di gas nascono solo nelle zone **non ancora esplorate**.
