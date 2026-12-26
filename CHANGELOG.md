@@ -1,5 +1,17 @@
 # Novità
 
+## 0.2.0 — 2026-12-26
+Seconda parte (Fase 2).
+
+- Cinque gas nuovi: polvere di carbone, mofeta, vapore, fumi nitrosi e vapore
+  acido. Sacche di mofeta e fumi nitrosi nei chunk nuovi.
+- Macchine: tubo, pompa, aspiratore con filtro, serbatoio. Si fermano con la
+  redstone; la sovrapressione è facoltativa e spenta di default.
+- Forno a gas, che accelera fino al triplo se resta acceso.
+- Lanterna a gas, che non accende il gas, e maschera di ferro.
+- Corretto: un blocco o l'acqua messi sul gas ora lo spostano invece di cancellarlo.
+- I mondi della 0.1.0 si aprono senza perdere le sacche già presenti.
+
 ## 0.1.0 — 2026-12-26
 Prima versione giocabile (Fase 1).
 
