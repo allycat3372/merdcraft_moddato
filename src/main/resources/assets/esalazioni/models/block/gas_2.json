@@ -1,0 +1,6 @@
+{
+  "parent": "esalazioni:block/gas",
+  "textures": {
+    "gas": "esalazioni:block/gas_2"
+  }
+}

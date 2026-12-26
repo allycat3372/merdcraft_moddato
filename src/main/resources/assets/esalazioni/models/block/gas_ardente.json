@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "#gas",
+    "gas": "esalazioni:block/gas_ardente"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "down": {
+          "texture": "#gas",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#gas",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#gas",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#gas",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#gas",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#gas",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

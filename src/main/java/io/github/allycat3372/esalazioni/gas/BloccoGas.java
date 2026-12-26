@@ -1,0 +1,108 @@
+package io.github.allycat3372.esalazioni.gas;
+
+import io.github.allycat3372.esalazioni.gas.TipoGas.Infiammabilita;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** Blocco di gas: la logica di movimento è in {@link MotoGas}, quella del fuoco in {@link Combustione}. */
+public class BloccoGas extends Block {
+    public static final int MASSIMO = 8;
+    public static final IntegerProperty CONCENTRAZIONE = IntegerProperty.create("concentrazione", 1, MASSIMO);
+
+    public final TipoGas tipo;
+
+    public BloccoGas(TipoGas tipo) {
+        super(BlockBehaviour.Properties.of()
+                .noCollission().noOcclusion().replaceable().forceSolidOff().instabreak().noLootTable()
+                .pushReaction(PushReaction.DESTROY)
+                .isValidSpawn((s, l, p, e) -> false)
+                .isSuffocating((s, l, p) -> false)
+                .isViewBlocking((s, l, p) -> false)
+                .isRedstoneConductor((s, l, p) -> false)
+                .emissiveRendering((s, l, p) -> tipo.fuoco == Infiammabilita.FIAMMA));
+        this.tipo = tipo;
+        registerDefaultState(stateDefinition.any().setValue(CONCENTRAZIONE, MASSIMO));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(CONCENTRAZIONE);
+    }
+
+    public BlockState con(int concentrazione) {
+        return defaultBlockState().setValue(CONCENTRAZIONE, concentrazione);
+    }
+
+    // --- Tick programmati: il gas fermo non ne ha ---
+
+    @Override
+    public void onPlace(BlockState stato, Level level, BlockPos pos, BlockState precedente, boolean mosso) {
+        if (!level.isClientSide) {
+            level.scheduleTick(pos, this, tipo.passo);
+        }
+    }
+
+    @Override
+    public void neighborChanged(BlockState stato, Level level, BlockPos pos, Block vicino, BlockPos posVicino,
+                                boolean mosso) {
+        if (!level.isClientSide) {
+            level.scheduleTick(pos, this, tipo.passo);
+        }
+    }
+
+    @Override
+    public void tick(BlockState stato, ServerLevel level, BlockPos pos, RandomSource caso) {
+        MotoGas.aggiorna(this, stato, level, pos, caso);
+    }
+
+    // --- Il gas in fiamme scotta ---
+
+    @Override
+    public void entityInside(BlockState stato, Level level, BlockPos pos, Entity entita) {
+        if (!level.isClientSide && tipo.fuoco == Infiammabilita.FIAMMA && !entita.fireImmune()) {
+            entita.setSecondsOnFire(3);
+            entita.hurt(level.damageSources().inFire(), 1.0F);
+        }
+    }
+
+    // --- Aspetto: niente contorno, niente ombra, facce interne nascoste ---
+
+    @Override
+    public VoxelShape getShape(BlockState stato, BlockGetter level, BlockPos pos, CollisionContext contesto) {
+        return Shapes.empty();
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState stato, BlockGetter level, BlockPos pos) {
+        return true;
+    }
+
+    @Override
+    public int getLightBlock(BlockState stato, BlockGetter level, BlockPos pos) {
+        return 0;
+    }
+
+    @Override
+    public float getShadeBrightness(BlockState stato, BlockGetter level, BlockPos pos) {
+        return 1.0F;
+    }
+
+    @Override
+    public boolean skipRendering(BlockState stato, BlockState vicino, Direction lato) {
+        return vicino.is(this) || super.skipRendering(stato, vicino, lato);
+    }
+}

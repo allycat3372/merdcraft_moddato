@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:armor_stand",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem",
+    "minecraft:shulker",
+    "minecraft:blaze",
+    "minecraft:magma_cube",
+    "minecraft:slime",
+    "minecraft:vex",
+    "minecraft:allay",
+    "minecraft:warden",
+    "minecraft:ender_dragon"
+  ]
+}

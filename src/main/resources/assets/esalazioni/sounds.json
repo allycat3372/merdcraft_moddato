@@ -1,0 +1,11 @@
+{
+  "rilevatore.tic": {
+    "subtitle": "subtitles.esalazioni.rilevatore.tic",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  }
+}

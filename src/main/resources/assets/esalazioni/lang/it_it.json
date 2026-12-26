@@ -1,0 +1,19 @@
+{
+  "itemGroup.esalazioni": "Esalazioni",
+  "block.esalazioni.grisu": "Grisù",
+  "item.esalazioni.ampolla_grisu": "Ampolla di grisù",
+  "block.esalazioni.gas_roggio": "Gas roggio",
+  "item.esalazioni.ampolla_gas_roggio": "Ampolla di gas roggio",
+  "block.esalazioni.fumo": "Fumo",
+  "item.esalazioni.ampolla_fumo": "Ampolla di fumo",
+  "block.esalazioni.gas_ardente": "Gas in fiamme",
+  "item.esalazioni.ampolla.aiuto": "Clic destro per liberare il gas",
+  "item.esalazioni.rilevatore": "Rilevatore di gas",
+  "item.esalazioni.rilevatore.aiuto": "Tienilo in mano: ticchetta più in fretta vicino al gas",
+  "item.esalazioni.rilevatore.lettura": "%1$s a circa %2$s m",
+  "item.esalazioni.maschera_stoffa": "Maschera di stoffa",
+  "item.esalazioni.maschera_stoffa.aiuto": "Evita il soffocamento da gas; si consuma mentre protegge",
+  "subtitles.esalazioni.rilevatore.tic": "Il rilevatore ticchetta",
+  "death.attack.esalazioni.soffocamento_gas": "%1$s ha respirato troppo gas",
+  "death.attack.esalazioni.soffocamento_gas.player": "%1$s ha respirato troppo gas durante uno scontro con %2$s"
+}

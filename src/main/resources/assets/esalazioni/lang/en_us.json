@@ -1,0 +1,19 @@
+{
+  "itemGroup.esalazioni": "Esalazioni",
+  "block.esalazioni.grisu": "Firedamp",
+  "item.esalazioni.ampolla_grisu": "Flask of Firedamp",
+  "block.esalazioni.gas_roggio": "Russet Gas",
+  "item.esalazioni.ampolla_gas_roggio": "Flask of Russet Gas",
+  "block.esalazioni.fumo": "Smoke",
+  "item.esalazioni.ampolla_fumo": "Flask of Smoke",
+  "block.esalazioni.gas_ardente": "Burning Gas",
+  "item.esalazioni.ampolla.aiuto": "Right-click to release the gas",
+  "item.esalazioni.rilevatore": "Gas Detector",
+  "item.esalazioni.rilevatore.aiuto": "Hold it: it ticks faster near gas",
+  "item.esalazioni.rilevatore.lettura": "%1$s about %2$s m away",
+  "item.esalazioni.maschera_stoffa": "Cloth Mask",
+  "item.esalazioni.maschera_stoffa.aiuto": "Prevents gas suffocation; wears out while protecting",
+  "subtitles.esalazioni.rilevatore.tic": "Gas detector ticks",
+  "death.attack.esalazioni.soffocamento_gas": "%1$s breathed in too much gas",
+  "death.attack.esalazioni.soffocamento_gas.player": "%1$s breathed in too much gas whilst fighting %2$s"
+}
