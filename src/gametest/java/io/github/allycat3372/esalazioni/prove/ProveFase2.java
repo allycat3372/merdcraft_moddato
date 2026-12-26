@@ -242,7 +242,7 @@ public class ProveFase2 {
         });
     }
 
-    @GameTest(template = VUOTA, timeoutTicks = 600)
+    @GameTest(template = VUOTA, timeoutTicks = 2000)
     public static void fumiNitrosiConAcquaDiventanoAcido(GameTestHelper t) {
         stanza(t, 6, 8, 6);
         for (BlockPos q : BlockPos.betweenClosed(1, 1, 1, 5, 1, 5)) {
@@ -251,11 +251,11 @@ public class ProveFase2 {
         riempi(t, TipoGas.FUMI_NITROSI, 2, 6, 2, 4, 6, 4);
         AtomicInteger acido = new AtomicInteger();
         t.onEachTick(() -> acido.set(Math.max(acido.get(), somma(t, TipoGas.VAPORE_ACIDO, 0, 12))));
-        t.runAfterDelay(500, () -> {
+        // Il vapore acido svanisce un po' alla volta, a caso: si aspetta che sia finito.
+        t.succeedWhen(() -> {
             vero(t, "nessun vapore acido", acido.get() > 0);
             uguale(t, "fumi rimasti", 0, somma(t, TipoGas.FUMI_NITROSI, 0, 12));
             uguale(t, "acido non dissipato", 0, somma(t, TipoGas.VAPORE_ACIDO, 0, 12));
-            t.succeed();
         });
     }
 

@@ -1,5 +1,6 @@
 package io.github.allycat3372.esalazioni.prove;
 
+import com.electronwill.nightconfig.core.file.FileWatcher;
 import com.mojang.logging.LogUtils;
 import io.github.allycat3372.esalazioni.Config;
 import io.github.allycat3372.esalazioni.Esalazioni;
@@ -38,8 +39,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ConfigTracker;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.slf4j.Logger;
@@ -508,6 +512,19 @@ public class ProveGas {
         private static long pulizia() {
             return ManagementFactory.getGarbageCollectorMXBeans().stream()
                     .mapToLong(GarbageCollectorMXBean::getCollectionTime).sum();
+        }
+
+        /**
+         * Le prove cambiano le opzioni di continuo e Forge, che sorveglia il file, le rileggerebbe
+         * dal disco nel mezzo di un'altra prova, con valori vecchi. Qui il file non si sorveglia.
+         */
+        @SubscribeEvent
+        public static void nonRileggereLeOpzioni(ServerStartedEvent evento) {
+            for (ModConfig c : ConfigTracker.INSTANCE.configSets().get(ModConfig.Type.SERVER)) {
+                if (c.getModId().equals(Esalazioni.MODID)) {
+                    FileWatcher.defaultInstance().removeWatch(c.getFullPath());
+                }
+            }
         }
 
         @SubscribeEvent

@@ -72,9 +72,18 @@ dependencies {
 
 }
 
-// Le prove partono sempre da un mondo vuoto: i resti del giro precedente le falserebbero.
+// Le prove partono sempre da un mondo nuovo, piatto e vuoto: resti del giro precedente,
+// grotte e sacche di gas naturali le falserebbero.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-    doFirst { delete file('run/gametest/world') }
+    doFirst {
+        delete file('run/gametest/world')
+        file('run/gametest').mkdirs()
+        file('run/gametest/server.properties').text = [
+                'level-type=minecraft\\:flat',
+                'generator-settings={"biome"\\:"minecraft\\:the_void","layers"\\:[' +
+                        '{"block"\\:"minecraft\\:bedrock","height"\\:1},{"block"\\:"minecraft\\:dirt","height"\\:3}]}',
+                'generate-structures=false', ''].join('\n')
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

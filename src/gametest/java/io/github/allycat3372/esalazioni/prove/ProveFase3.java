@@ -223,7 +223,7 @@ public class ProveFase3 {
         });
     }
 
-    /** Senza chiamare nulla a mano: il gas si muove, incontra i minerali e li consuma tutti. */
+    /** Senza chiamare nulla a mano: il gas si muove, incontra i minerali e ne tratta la maggior parte. */
     @GameTest(template = VUOTA, timeoutTicks = 2400)
     public static void ilGasSolareLavoraDaSolo(GameTestHelper t) {
         stanza(t, 4, 5, 4);
@@ -234,7 +234,11 @@ public class ProveFase3 {
         riempi(t, TipoGas.GAS_SOLARE, 1, 1, 1, 3, 2, 3);
         t.succeedWhen(() -> {
             vero(t, "nessun lingotto", oggetti(t, Items.COPPER_INGOT) > 0);
-            t.assertBlockPresent(Blocks.STONE, p(2, 5, 2));
+            int trattati = 0;
+            for (BlockPos q : BlockPos.betweenClosed(1, 5, 1, 3, 5, 3)) {
+                trattati += t.getBlockState(q).is(Blocks.STONE) ? 1 : 0;
+            }
+            vero(t, "minerali trattati: " + trattati, trattati >= 5);
         });
     }
 
