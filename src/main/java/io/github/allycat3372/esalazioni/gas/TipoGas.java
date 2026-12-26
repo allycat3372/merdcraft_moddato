@@ -7,11 +7,19 @@ import net.minecraft.core.Direction;
  * dati prodotti da strumenti/genera_risorse.py.
  */
 public enum TipoGas {
-    //           id             colore    peso  passo  fuoco                        aria  offusca rallenta dissipa
-    GRISU(       "grisu",       0x9DBB8A,  -1,   8,   Infiammabilita.INFIAMMABILE, 0.5F, false,  false,   false),
-    GAS_ROGGIO(  "gas_roggio",  0xA8432F,   1,   8,   Infiammabilita.ESPLOSIVO,    2.0F, true,   false,   false),
-    FUMO(        "fumo",        0x55565C,  -2,   4,   Infiammabilita.NESSUNA,      1.0F, true,   false,   true),
-    GAS_ARDENTE( "gas_ardente", 0xFF9A3C,  -3,   4,   Infiammabilita.FIAMMA,       0.0F, false,  false,   true);
+    //               id                 colore    peso passo fuoco                     forza aria  offusca rallenta avvelena dissipa contatto
+    GRISU(           "grisu",           0x9DBB8A,  -1,  8, Infiammabilita.INFIAMMABILE, 0,    0.5F, false, false, false, 0, Contatto.NESSUNO),
+    GAS_ROGGIO(      "gas_roggio",      0xA8432F,   1,  8, Infiammabilita.ESPLOSIVO,    1,    2.0F, true,  false, false, 0, Contatto.NESSUNO),
+    FUMO(            "fumo",            0x55565C,  -2,  4, Infiammabilita.NESSUNA,      0,    1.0F, true,  false, false, 4, Contatto.NESSUNO),
+    GAS_ARDENTE(     "gas_ardente",     0xFF9A3C,  -3,  4, Infiammabilita.FIAMMA,       0,    0.0F, false, false, false, 1, Contatto.FUOCO),
+    POLVERE_CARBONE( "polvere_carbone", 0x2E2A28,   0,  6, Infiammabilita.ESPLOSIVO,    1.5F, 1.0F, false, false, false, 2, Contatto.NESSUNO),
+    MOFETA(          "mofeta",          0x35323F,   3,  8, Infiammabilita.NESSUNA,      0,    4.0F, false, true,  false, 0, Contatto.NESSUNO),
+    VAPORE(          "vapore",          0xE6EEF2,  -4,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 3, Contatto.USTIONE),
+    FUMI_NITROSI(    "fumi_nitrosi",    0xB5722A,   2,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, true,  0, Contatto.NESSUNO),
+    VAPORE_ACIDO(    "vapore_acido",    0xC4D644,  -5,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 4, Contatto.ACIDO);
+
+    /** Che cosa fa il gas a chi lo tocca, anche senza respirarlo. */
+    public enum Contatto { NESSUNO, FUOCO, USTIONE, ACIDO }
 
     public enum Infiammabilita {
         NESSUNA, INFIAMMABILE, ESPLOSIVO,
@@ -31,29 +39,51 @@ public enum TipoGas {
     /** Tick fra un movimento e il successivo. */
     public final int passo;
     public final Infiammabilita fuoco;
+    /** Forza dell'esplosione rispetto a quella configurata. */
+    public final float forza;
     /** Aria consumata a ogni tick da chi respira il gas (300 = barra piena); 0 = non soffoca. */
     public final float ariaPerTick;
     public final boolean offusca;
     public final boolean rallenta;
-    /** Vero se si consuma anche da fermo e al chiuso. */
-    public final boolean siDissipa;
+    public final boolean avvelena;
+    /** 0 = resta per sempre; altrimenti a ogni passo ha una probabilità su N di perdere un'unità. */
+    public final int dissipazione;
+    public final Contatto contatto;
 
-    TipoGas(String id, int colore, int peso, int passo, Infiammabilita fuoco, float ariaPerTick,
-            boolean offusca, boolean rallenta, boolean siDissipa) {
+    TipoGas(String id, int colore, int peso, int passo, Infiammabilita fuoco, float forza,
+            float ariaPerTick, boolean offusca, boolean rallenta, boolean avvelena, int dissipazione,
+            Contatto contatto) {
         this.id = id;
         this.colore = colore;
         this.peso = peso;
         this.passo = passo;
         this.fuoco = fuoco;
+        this.forza = forza;
         this.ariaPerTick = ariaPerTick;
         this.offusca = offusca;
         this.rallenta = rallenta;
-        this.siDissipa = siDissipa;
+        this.avvelena = avvelena;
+        this.dissipazione = dissipazione;
+        this.contatto = contatto;
     }
 
     /** Direzione verticale in cui il gas tende ad andare, oppure null se galleggia. */
     public Direction verso() {
         return peso < 0 ? Direction.UP : peso > 0 ? Direction.DOWN : null;
+    }
+
+    public boolean siDissipa() {
+        return dissipazione > 0;
+    }
+
+    /** Il tipo con questo id, oppure null. */
+    public static TipoGas daId(String id) {
+        for (TipoGas tipo : values()) {
+            if (tipo.id.equals(id)) {
+                return tipo;
+            }
+        }
+        return null;
     }
 
     /** Il gas in fiamme non si può imbottigliare. */

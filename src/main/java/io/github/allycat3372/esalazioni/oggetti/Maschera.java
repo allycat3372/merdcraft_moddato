@@ -1,7 +1,6 @@
 package io.github.allycat3372.esalazioni.oggetti;
 
 import io.github.allycat3372.esalazioni.Esalazioni;
-import io.github.allycat3372.esalazioni.Registri;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -14,26 +13,31 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
 /** Annulla il soffocamento da gas; si consuma solo mentre protegge. */
-public class MascheraStoffa extends ArmorItem {
+public class Maschera extends ArmorItem {
     /** Un punto di durata ogni 5 secondi dentro il gas. */
     public static final int TICK_PER_PUNTO = 100;
-    private static final int DURATA = 120; // 10 minuti di gas
 
-    public MascheraStoffa() {
-        super(Stoffa.STOFFA, Type.HELMET, new Item.Properties());
+    /** Vero se evita anche offuscamento e rallentamento. */
+    public final boolean filtraTutto;
+
+    public Maschera(Materiale materiale) {
+        super(materiale, Type.HELMET, new Item.Properties());
+        this.filtraTutto = materiale == Materiale.FERRO;
     }
 
-    public static boolean indossata(LivingEntity creatura) {
-        return creatura.getItemBySlot(EquipmentSlot.HEAD).is(Registri.MASCHERA_STOFFA.get());
+    /** La maschera indossata, oppure null. */
+    public static Maschera indossata(LivingEntity creatura) {
+        return creatura.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Maschera maschera ? maschera : null;
     }
 
     public static void consuma(LivingEntity creatura) {
-        if (indossata(creatura)) {
+        if (indossata(creatura) != null) {
             creatura.getItemBySlot(EquipmentSlot.HEAD)
                     .hurtAndBreak(1, creatura, c -> c.broadcastBreakEvent(EquipmentSlot.HEAD));
         }
@@ -41,20 +45,33 @@ public class MascheraStoffa extends ArmorItem {
 
     @Override
     public void appendHoverText(ItemStack pila, Level level, List<Component> righe, TooltipFlag modo) {
-        righe.add(Component.translatable("item.esalazioni.maschera_stoffa.aiuto").withStyle(ChatFormatting.GRAY));
+        righe.add(Component.translatable(getDescriptionId() + ".aiuto").withStyle(ChatFormatting.GRAY));
     }
 
-    private enum Stoffa implements ArmorMaterial {
-        STOFFA;
+    public enum Materiale implements ArmorMaterial {
+        /** 10 minuti di gas. */
+        STOFFA("stoffa", 120, 0),
+        /** 40 minuti di gas. */
+        FERRO("ferro", 480, 2);
+
+        private final String nome;
+        private final int durata;
+        private final int difesa;
+
+        Materiale(String nome, int durata, int difesa) {
+            this.nome = nome;
+            this.durata = durata;
+            this.difesa = difesa;
+        }
 
         @Override
         public int getDurabilityForType(Type tipo) {
-            return DURATA;
+            return durata;
         }
 
         @Override
         public int getDefenseForType(Type tipo) {
-            return 0;
+            return difesa;
         }
 
         @Override
@@ -64,17 +81,17 @@ public class MascheraStoffa extends ArmorItem {
 
         @Override
         public SoundEvent getEquipSound() {
-            return SoundEvents.ARMOR_EQUIP_LEATHER;
+            return this == FERRO ? SoundEvents.ARMOR_EQUIP_IRON : SoundEvents.ARMOR_EQUIP_LEATHER;
         }
 
         @Override
         public Ingredient getRepairIngredient() {
-            return Ingredient.of(ItemTags.WOOL);
+            return this == FERRO ? Ingredient.of(Items.IRON_INGOT) : Ingredient.of(ItemTags.WOOL);
         }
 
         @Override
         public String getName() {
-            return Esalazioni.MODID + ":stoffa";
+            return Esalazioni.MODID + ":" + nome;
         }
 
         @Override

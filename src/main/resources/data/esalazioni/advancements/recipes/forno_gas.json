@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ha_ingrediente": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "esalazioni:tubo"
+            ]
+          }
+        ]
+      }
+    },
+    "ha_ricetta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "esalazioni:forno_gas"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ha_ingrediente",
+      "ha_ricetta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "esalazioni:forno_gas"
+    ]
+  }
+}

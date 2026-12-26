@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "FVF",
+    "V V",
+    "FVF"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:ingots/iron"
+    },
+    "V": {
+      "tag": "forge:glass"
+    }
+  },
+  "result": {
+    "item": "esalazioni:serbatoio"
+  }
+}

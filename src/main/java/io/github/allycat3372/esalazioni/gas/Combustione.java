@@ -95,8 +95,8 @@ public final class Combustione {
         return 0;
     }
 
-    public static float potenza(int concentrazione) {
-        return (float) (Config.POTENZA_ESPLOSIONI.get() * (0.25 + concentrazione / 8.0));
+    public static float potenza(TipoGas tipo, int concentrazione) {
+        return (float) (Config.POTENZA_ESPLOSIONI.get() * tipo.forza * (0.25 + concentrazione / 8.0));
     }
 
     // --- Coda delle esplosioni ---
@@ -136,7 +136,7 @@ public final class Combustione {
         ArrayDeque<BlockPos> daVedere = new ArrayDeque<>();
         daVedere.add(centro);
         visti.add(centro);
-        int massima = 0;
+        float massima = 0;
         while (!daVedere.isEmpty()) {
             BlockPos pos = daVedere.poll();
             BlockState stato = level.getBlockState(pos);
@@ -148,7 +148,8 @@ public final class Combustione {
                 continue;
             }
             sacca.add(pos);
-            massima = Math.max(massima, stato.getValue(BloccoGas.CONCENTRAZIONE));
+            massima = Math.max(massima,
+                    potenza(((BloccoGas) stato.getBlock()).tipo, stato.getValue(BloccoGas.CONCENTRAZIONE)));
             for (Direction lato : LATI) {
                 BlockPos vicino = pos.relative(lato);
                 if (visti.add(vicino)) {
@@ -161,11 +162,16 @@ public final class Combustione {
             coda.remove(pos);
         }
         coda.addAll(bordo); // il resto della sacca scoppia subito dopo
+        scoppio(level, centro, massima);
+        return true;
+    }
+
+    /** Esplosione che rispetta la configurazione e la regola mobGriefing. */
+    public static void scoppio(ServerLevel level, BlockPos centro, float potenza) {
         boolean rompe = Config.ESPLOSIONI_DISTRUGGONO.get()
                 && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
-        level.explode(null, centro.getX() + 0.5, centro.getY() + 0.5, centro.getZ() + 0.5, potenza(massima),
+        level.explode(null, centro.getX() + 0.5, centro.getY() + 0.5, centro.getZ() + 0.5, potenza,
                 rompe ? Level.ExplosionInteraction.BLOCK : Level.ExplosionInteraction.NONE);
-        return true;
     }
 
     /** Mentre aspettava in coda il gas può essersi spostato di un blocco. */

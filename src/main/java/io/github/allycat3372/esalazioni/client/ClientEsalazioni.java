@@ -4,12 +4,15 @@ import io.github.allycat3372.esalazioni.Esalazioni;
 import io.github.allycat3372.esalazioni.Registri;
 import io.github.allycat3372.esalazioni.gas.Effetti;
 import io.github.allycat3372.esalazioni.gas.TipoGas;
+import io.github.allycat3372.esalazioni.macchine.SerbatoioEntity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Solo grafica: colori dei gas e velo sullo schermo. */
 @Mod.EventBusSubscriber(modid = Esalazioni.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -20,7 +23,15 @@ public final class ClientEsalazioni {
     }
 
     @SubscribeEvent
+    public static void avvio(FMLClientSetupEvent evento) {
+        evento.enqueueWork(() -> MenuScreens.register(Registri.FORNO_MENU.get(), SchermataFornoGas::new));
+    }
+
+    @SubscribeEvent
     public static void coloriBlocchi(RegisterColorHandlersEvent.Block evento) {
+        evento.register((stato, level, pos, indice) -> level != null && pos != null
+                && level.getBlockEntity(pos) instanceof SerbatoioEntity serbatoio && serbatoio.gas() != null
+                ? serbatoio.gas().colore : -1, Registri.SERBATOIO.get());
         for (TipoGas tipo : TipoGas.values()) {
             evento.register((stato, level, pos, indice) -> tipo.colore, Registri.GAS.get(tipo).get());
         }

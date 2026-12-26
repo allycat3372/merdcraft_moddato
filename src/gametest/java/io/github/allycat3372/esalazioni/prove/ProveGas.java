@@ -46,13 +46,13 @@ import org.slf4j.Logger;
 @GameTestHolder(Esalazioni.MODID)
 @PrefixGameTestTemplate(false)
 public class ProveGas {
-    private static final Logger LOG = LogUtils.getLogger();
-    private static final String VUOTA = "vuota";
+    static final Logger LOG = LogUtils.getLogger();
+    static final String VUOTA = "vuota";
 
     // --- Attrezzi ---
 
     /** Stanza vuota chiusa da ossidiana (a prova di esplosione); gli estremi sono i muri. */
-    private static void stanza(GameTestHelper t, int x2, int y2, int z2) {
+    static void stanza(GameTestHelper t, int x2, int y2, int z2) {
         for (BlockPos p : BlockPos.betweenClosed(0, 0, 0, x2, y2, z2)) {
             boolean muro = p.getX() == 0 || p.getY() == 0 || p.getZ() == 0
                     || p.getX() == x2 || p.getY() == y2 || p.getZ() == z2;
@@ -60,21 +60,21 @@ public class ProveGas {
         }
     }
 
-    private static void metti(GameTestHelper t, TipoGas tipo, int quantita, int x, int y, int z) {
+    static void metti(GameTestHelper t, TipoGas tipo, int quantita, int x, int y, int z) {
         t.setBlock(new BlockPos(x, y, z), MotoGas.blocco(tipo).con(quantita));
     }
 
-    private static void riempi(GameTestHelper t, TipoGas tipo, int x1, int y1, int z1, int x2, int y2, int z2) {
+    static void riempi(GameTestHelper t, TipoGas tipo, int x1, int y1, int z1, int x2, int y2, int z2) {
         for (BlockPos p : BlockPos.betweenClosed(x1, y1, z1, x2, y2, z2)) {
             t.setBlock(p, MotoGas.blocco(tipo).con(8));
         }
     }
 
-    private static int unita(BlockState stato, TipoGas tipo) {
+    static int unita(BlockState stato, TipoGas tipo) {
         return stato.is(MotoGas.blocco(tipo)) ? stato.getValue(BloccoGas.CONCENTRAZIONE) : 0;
     }
 
-    private static int somma(GameTestHelper t, TipoGas tipo, int yMin, int yMax) {
+    static int somma(GameTestHelper t, TipoGas tipo, int yMin, int yMax) {
         int s = 0;
         for (BlockPos p : BlockPos.betweenClosed(0, yMin, 0, 12, yMax, 12)) {
             s += unita(t.getBlockState(p), tipo);
@@ -82,7 +82,7 @@ public class ProveGas {
         return s;
     }
 
-    private static Map<BlockPos, BlockState> fotografia(GameTestHelper t) {
+    static Map<BlockPos, BlockState> fotografia(GameTestHelper t) {
         Map<BlockPos, BlockState> m = new HashMap<>();
         for (BlockPos p : BlockPos.betweenClosed(0, 0, 0, 12, 12, 12)) {
             m.put(p.immutable(), t.getBlockState(p));
@@ -90,13 +90,13 @@ public class ProveGas {
         return m;
     }
 
-    private static void uguale(GameTestHelper t, String cosa, int atteso, int trovato) {
+    static void uguale(GameTestHelper t, String cosa, int atteso, int trovato) {
         if (atteso != trovato) {
             t.fail(cosa + ": atteso " + atteso + ", trovato " + trovato);
         }
     }
 
-    private static void vero(GameTestHelper t, String cosa, boolean condizione) {
+    static void vero(GameTestHelper t, String cosa, boolean condizione) {
         if (!condizione) {
             t.fail(cosa);
         }

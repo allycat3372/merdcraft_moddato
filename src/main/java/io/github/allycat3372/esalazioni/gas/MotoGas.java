@@ -70,13 +70,16 @@ public final class MotoGas {
             return;
         }
         int quantita = stato.getValue(BloccoGas.CONCENTRAZIONE);
+        if (Reazioni.reagisci(gas.tipo, level, pos, quantita)) {
+            return;
+        }
         if (gas.tipo.fuoco == Infiammabilita.FIAMMA) {
             Combustione.propaga(level, pos);
             quantita = Combustione.consuma(level, pos, quantita);
             if (quantita == 0) {
                 return;
             }
-        } else if (gas.tipo.siDissipa && caso.nextInt(4) == 0) {
+        } else if (gas.tipo.siDissipa() && caso.nextInt(gas.tipo.dissipazione) == 0) {
             quantita--;
             scrivi(level, pos, gas, quantita);
             if (quantita == 0) {
@@ -84,7 +87,7 @@ public final class MotoGas {
             }
         }
         boolean mosso = muovi(gas, level, pos, quantita, caso);
-        if (gas.tipo.siDissipa && level.getBlockState(pos).is(gas)) {
+        if (gas.tipo.siDissipa() && level.getBlockState(pos).is(gas)) {
             boolean fiamma = gas.tipo.fuoco == Infiammabilita.FIAMMA;
             level.scheduleTick(pos, gas, mosso || fiamma ? gas.tipo.passo : PASSO_DA_FERMO);
         }

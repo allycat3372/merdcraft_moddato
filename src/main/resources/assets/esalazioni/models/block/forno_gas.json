@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "esalazioni:block/forno_gas_davanti",
+    "side": "esalazioni:block/forno_gas_lato",
+    "top": "esalazioni:block/forno_gas_cima"
+  }
+}

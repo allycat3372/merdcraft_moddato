@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "spia=ferma": {
+      "model": "esalazioni:block/aspiratore_ferma"
+    },
+    "spia=attiva": {
+      "model": "esalazioni:block/aspiratore_attiva"
+    },
+    "spia=ostruita": {
+      "model": "esalazioni:block/aspiratore_ostruita"
+    }
+  }
+}

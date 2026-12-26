@@ -1,5 +1,7 @@
 {
   "values": [
-    "esalazioni:soffocamento_gas"
+    "esalazioni:soffocamento_gas",
+    "esalazioni:ustione_vapore",
+    "esalazioni:vapore_acido"
   ]
 }

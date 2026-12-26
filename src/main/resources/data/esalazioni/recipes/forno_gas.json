@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FXF",
+    "FTF"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:ingots/iron"
+    },
+    "X": {
+      "item": "minecraft:furnace"
+    },
+    "T": {
+      "item": "esalazioni:tubo"
+    }
+  },
+  "result": {
+    "item": "esalazioni:forno_gas"
+  }
+}

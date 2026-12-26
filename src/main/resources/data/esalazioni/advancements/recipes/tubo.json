@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ha_ingrediente": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "forge:ingots/copper"
+          }
+        ]
+      }
+    },
+    "ha_ricetta": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "esalazioni:tubo"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ha_ingrediente",
+      "ha_ricetta"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "esalazioni:tubo"
+    ]
+  }
+}

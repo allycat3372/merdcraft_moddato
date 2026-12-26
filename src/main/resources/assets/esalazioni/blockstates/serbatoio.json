@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "livello=0": {
+      "model": "esalazioni:block/serbatoio_0"
+    },
+    "livello=1": {
+      "model": "esalazioni:block/serbatoio_1"
+    },
+    "livello=2": {
+      "model": "esalazioni:block/serbatoio_2"
+    },
+    "livello=3": {
+      "model": "esalazioni:block/serbatoio_3"
+    },
+    "livello=4": {
+      "model": "esalazioni:block/serbatoio_4"
+    },
+    "livello=5": {
+      "model": "esalazioni:block/serbatoio_5"
+    },
+    "livello=6": {
+      "model": "esalazioni:block/serbatoio_6"
+    },
+    "livello=7": {
+      "model": "esalazioni:block/serbatoio_7"
+    },
+    "livello=8": {
+      "model": "esalazioni:block/serbatoio_8"
+    }
+  }
+}

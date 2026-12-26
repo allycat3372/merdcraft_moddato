@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FVF",
+    "FMF",
+    " C "
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:ingots/iron"
+    },
+    "V": {
+      "tag": "forge:glass_panes"
+    },
+    "M": {
+      "item": "esalazioni:maschera_stoffa"
+    },
+    "C": {
+      "tag": "minecraft:coals"
+    }
+  },
+  "result": {
+    "item": "esalazioni:maschera_ferro"
+  }
+}

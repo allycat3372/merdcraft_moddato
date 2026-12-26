@@ -1,0 +1,51 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#lato",
+    "uscita": "esalazioni:block/pompa_uscita",
+    "ingresso": "esalazioni:block/pompa_ingresso"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#uscita",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#ingresso",
+          "cullface": "south"
+        },
+        "up": {
+          "texture": "#lato",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#lato",
+          "cullface": "down",
+          "rotation": 180
+        },
+        "east": {
+          "texture": "#lato",
+          "cullface": "east",
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#lato",
+          "cullface": "west",
+          "rotation": 270
+        }
+      }
+    }
+  ]
+}

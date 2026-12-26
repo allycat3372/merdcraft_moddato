@@ -18,7 +18,13 @@ GAS = [
     ("gas_roggio", "Gas roggio", "Russet Gas", True),
     ("fumo", "Fumo", "Smoke", True),
     ("gas_ardente", "Gas in fiamme", "Burning Gas", False),
+    ("polvere_carbone", "Polvere di carbone", "Coal Dust", True),
+    ("mofeta", "Mofeta", "Mofette", True),
+    ("vapore", "Vapore", "Steam", True),
+    ("fumi_nitrosi", "Fumi nitrosi", "Nitrous Fumes", True),
+    ("vapore_acido", "Vapore acido", "Acid Vapor", True),
 ]
+SPIE = {"ferma": (92, 96, 104, 255), "attiva": (96, 226, 110, 255), "ostruita": (236, 74, 52, 255)}
 
 
 # --- Immagini ---------------------------------------------------------------
@@ -171,6 +177,197 @@ def texture_armatura():
     salva_png(ASSETS / "textures/models/armor/stoffa_layer_1.png", img)
 
 
+def lamiera(seme, tinta=(150, 154, 160), bordo=(84, 88, 96)):
+    """Piastra di metallo 16x16 con bordo e quattro bulloni."""
+    caso = random.Random(seme)
+    img = []
+    for y in range(16):
+        riga = []
+        for x in range(16):
+            t = caso.randint(-6, 6) + (8 if y == 1 or x == 1 else 0)
+            base = bordo if x in (0, 15) or y in (0, 15) else tinta
+            riga.append(tuple(max(0, min(255, c + t)) for c in base) + (255,))
+        img.append(riga)
+    for x in (2, 13):
+        for y in (2, 13):
+            img[y][x] = tuple(c // 2 for c in tinta) + (255,)
+    return img
+
+
+def riquadro(img, x1, y1, x2, y2, colore):
+    for y in range(y1, y2 + 1):
+        for x in range(x1, x2 + 1):
+            img[y][x] = colore
+
+
+RAME, RAME_SCURO, NERO = (196, 112, 78, 255), (126, 66, 44, 255), (34, 36, 40, 255)
+
+
+def texture_macchine():
+    def blocco(nome, img):
+        salva_png(ASSETS / f"textures/block/{nome}.png", img)
+
+    # Tubo: rame a fasce; la stessa immagine serve per centro e bracci.
+    caso = random.Random(11)
+    img = []
+    for y in range(16):
+        img.append([])
+        for x in range(16):
+            t = caso.randint(-7, 7) + (18 if x in (6, 7) else -22 if x in (5, 10) else 0) - (14 if y % 5 == 0 else 0)
+            img[-1].append((196 + t, 112 + t, 78 + t, 255))
+    blocco("tubo", img)
+
+    for spia, colore in SPIE.items():
+        img = lamiera(31)  # fianco della pompa: freccia verso l'alto = verso l'uscita
+        for i in range(5):
+            riquadro(img, 7 - i, 3 + i, 8 + i, 3 + i, RAME)
+        riquadro(img, 6, 8, 9, 11, RAME)
+        riquadro(img, 5, 13, 10, 14, NERO)
+        riquadro(img, 6, 13, 9, 14, colore)
+        blocco(f"pompa_lato_{spia}", img)
+        img = lamiera(37, (128, 132, 140))  # aspiratore: griglia con spia al centro
+        for y in range(3, 13, 2):
+            riquadro(img, 3, y, 12, y, NERO)
+        riquadro(img, 6, 6, 9, 9, (84, 88, 96, 255))
+        riquadro(img, 7, 7, 8, 8, colore)
+        blocco(f"aspiratore_{spia}", img)
+    img = lamiera(33)
+    riquadro(img, 4, 4, 11, 11, RAME)
+    riquadro(img, 6, 6, 9, 9, NERO)
+    blocco("pompa_uscita", img)
+    img = lamiera(35)
+    riquadro(img, 4, 4, 11, 11, RAME_SCURO)
+    for y in (5, 7, 9):
+        riquadro(img, 5, y, 10, y, NERO)
+    blocco("pompa_ingresso", img)
+
+    # Serbatoio: telaio di metallo e vetro quasi trasparente.
+    img = lamiera(41)
+    riquadro(img, 2, 2, 13, 13, (214, 232, 238, 34))
+    for i in range(4):
+        img[3 + i][6 - i] = img[4 + i][6 - i] = (255, 255, 255, 120)
+    for y in (4, 7, 10):
+        riquadro(img, 11, y, 13, y, (84, 88, 96, 255))  # tacche di livello
+    blocco("serbatoio", img)
+    img = lamiera(43)
+    riquadro(img, 5, 5, 10, 10, RAME)
+    riquadro(img, 7, 7, 8, 8, NERO)
+    blocco("serbatoio_cima", img)
+
+    # Forno.
+    blocco("forno_gas_lato", lamiera(51, (120, 112, 108), (70, 64, 62)))
+    img = lamiera(53, (120, 112, 108), (70, 64, 62))
+    riquadro(img, 5, 5, 10, 10, RAME)
+    riquadro(img, 6, 6, 9, 9, NERO)
+    blocco("forno_gas_cima", img)
+    for nome, acceso in (("forno_gas_davanti", False), ("forno_gas_davanti_acceso", True)):
+        img = lamiera(55, (120, 112, 108), (70, 64, 62))
+        riquadro(img, 3, 7, 12, 12, NERO)
+        riquadro(img, 4, 3, 11, 4, RAME)
+        for x in range(4, 12):
+            alto = (3, 4, 2, 4, 3, 4, 2, 3)[x - 4]
+            if acceso:
+                riquadro(img, x, 13 - alto, x, 12, (84, 160, 255, 255))
+                img[12][x] = (214, 240, 255, 255)
+            else:
+                img[12][x] = (84, 88, 96, 255)
+        blocco(nome, img)
+
+    # Lanterna: rispetta le zone usate dal modello di lanterna del gioco.
+    for nome, luce in (("lanterna_gas_spenta", False), ("lanterna_gas", True)):
+        img = [[VUOTO] * 16 for _ in range(16)]
+        riquadro(img, 0, 2, 5, 8, RAME_SCURO)
+        riquadro(img, 1, 3, 4, 7, (206, 240, 255, 255) if luce else (70, 84, 92, 255))
+        riquadro(img, 2, 4, 3, 6, (255, 255, 255, 255) if luce else (52, 62, 70, 255))
+        riquadro(img, 1, 0, 4, 1, RAME)
+        riquadro(img, 0, 9, 5, 14, RAME_SCURO)
+        riquadro(img, 1, 10, 4, 13, RAME)
+        riquadro(img, 11, 1, 13, 11, (96, 100, 108, 255))
+        blocco(nome, img)
+    da_disegno("lanterna_gas", """
+......kkkk......
+.....k....k.....
+.....k....k.....
+......kkkk......
+.....RRRRRR.....
+....rrrrrrrr....
+....rgggggGr....
+....rgwwwgGr....
+....rgwWwgGr....
+....rgwWwgGr....
+....rgwwwgGr....
+....rgggggGr....
+....rrrrrrrr....
+.....RRRRRR.....
+................""", {"k": (96, 100, 108, 255), "R": RAME, "r": RAME_SCURO, "g": (150, 206, 232, 255),
+                      "G": (110, 166, 196, 255), "w": (214, 242, 255, 255), "W": (255, 255, 255, 255)})
+    da_disegno("maschera_ferro", """
+................
+.s............s.
+..s..........s..
+...iiiiiiiiii...
+..iIIIIIIIIIIi..
+..iIvvIIIIvvIi..
+..iIvvIIIIvvIi..
+..iIIIIIIIIIIi..
+..iIIInnnnIIIi..
+..iIInNNNNnIIi..
+...iInNnnNnIi...
+...iInNNNNnIi...
+....iInnnnIi....
+.....iiiiii.....
+................""", {"s": (120, 90, 60, 255), "i": (112, 116, 124, 255), "I": (206, 210, 216, 255),
+                      "v": (120, 190, 214, 255), "n": (74, 72, 72, 255), "N": (38, 37, 38, 255)})
+    img = [[VUOTO] * 64 for _ in range(32)]
+    caso = random.Random(5)
+    for x in range(32):
+        for y in range(8, 16):
+            if 8 <= x < 16 or y in (10, 13):
+                t = caso.randint(-8, 8)
+                img[y][x] = (200 + t, 204 + t, 210 + t, 255)
+    for x in (9, 10, 13, 14):
+        img[11][x] = img[12][x] = (120, 190, 214, 255)
+    for x in range(10, 14):
+        for y in range(13, 16):
+            img[y][x] = (52, 50, 50, 255)
+    salva_png(ASSETS / "textures/models/armor/ferro_layer_1.png", img)
+
+
+def texture_schermata():
+    """Schermata del forno, 176x166 in un foglio 256x256; a destra freccia piena e fiamma."""
+    img = [[VUOTO] * 256 for _ in range(256)]
+    fondo, chiaro, scuro, buio = (198, 198, 198, 255), (255, 255, 255, 255), (85, 85, 85, 255), (55, 55, 55, 255)
+    riquadro(img, 0, 0, 175, 165, (0, 0, 0, 255))
+    riquadro(img, 1, 1, 174, 164, chiaro)
+    riquadro(img, 3, 3, 174, 164, scuro)
+    riquadro(img, 3, 3, 172, 162, fondo)
+
+    def casella(x, y, largo=16, alto=16):
+        riquadro(img, x - 1, y - 1, x + largo, y + alto, chiaro)
+        riquadro(img, x - 1, y - 1, x + largo - 1, y + alto - 1, buio)
+        riquadro(img, x, y, x + largo - 1, y + alto - 1, (139, 139, 139, 255))
+    casella(56, 35)
+    casella(112, 31, 24, 24)
+    casella(27, 19, 10, 48)
+    for r in range(3):
+        for c in range(9):
+            casella(8 + 18 * c, 84 + 18 * r)
+    for c in range(9):
+        casella(8 + 18 * c, 142)
+    for x0, y0, colore in ((80, 35, (139, 139, 139, 255)), (176, 0, (236, 130, 50, 255))):
+        riquadro(img, x0, y0 + 6, x0 + 14, y0 + 9, colore)
+        for i in range(8):
+            riquadro(img, x0 + 15 + i, y0 + i, x0 + 15 + i, y0 + 15 - i, colore)
+    for x0, y0, piena in ((57, 54, False), (176, 16, True)):
+        for x in range(14):
+            alto = (5, 9, 7, 11, 13, 9, 12, 14, 10, 12, 8, 11, 7, 4)[x]
+            colore = (84, 160, 255, 255) if piena else (160, 160, 160, 255)
+            riquadro(img, x0 + x, y0 + 14 - alto, x0 + x, y0 + 13, colore)
+            if piena and alto > 7:
+                riquadro(img, x0 + x, y0 + 17 - alto + 2, x0 + x, y0 + 13, (206, 236, 255, 255))
+    salva_png(ASSETS / "textures/gui/forno_gas.png", img)
+
+
 # --- JSON -------------------------------------------------------------------
 
 def scrivi(percorso, dati):
@@ -204,12 +401,104 @@ def modelli():
             scrivi(ASSETS / f"models/item/ampolla_{id_}.json",
                    {"parent": "minecraft:item/generated", "textures": {
                        "layer0": "esalazioni:item/ampolla_gas", "layer1": "esalazioni:item/ampolla"}})
-    for nome in ("rilevatore", "maschera_stoffa"):
+    modelli_macchine()
+    for nome in ("rilevatore", "maschera_stoffa", "maschera_ferro", "lanterna_gas"):
         scrivi(ASSETS / f"models/item/{nome}.json",
                {"parent": "minecraft:item/generated", "textures": {"layer0": f"esalazioni:item/{nome}"}})
     scrivi(ASSETS / "sounds.json", {"rilevatore.tic": {
         "subtitle": "subtitles.esalazioni.rilevatore.tic",
         "sounds": [{"name": "minecraft:block.note_block.hat", "type": "event"}]}})
+
+
+def modelli_macchine():
+    B = "esalazioni:block/"
+
+    def modello(nome, dati_):
+        scrivi(ASSETS / f"models/block/{nome}.json", dati_)
+
+    def oggetto(nome, blocco):
+        scrivi(ASSETS / f"models/item/{nome}.json", {"parent": B + blocco})
+
+    # Tubo: un centro sempre presente e un braccio per ogni lato collegato.
+    tex = {"tubo": B + "tubo", "particle": B + "tubo"}
+    faccia = {"texture": "#tubo"}
+    centro = {"from": [5, 5, 5], "to": [11, 11, 11],
+              "faces": {l: faccia for l in ("down", "up", "north", "south", "west", "east")}}
+    braccio = {"from": [5, 5, 0], "to": [11, 11, 5], "faces": {
+        "north": dict(faccia, cullface="north"), "down": faccia, "up": faccia,
+        "west": dict(faccia, rotation=90), "east": dict(faccia, rotation=90)}}
+    opposto = {"from": [5, 5, 11], "to": [11, 11, 16], "faces": {
+        "south": faccia, "down": faccia, "up": faccia,
+        "west": dict(faccia, rotation=90), "east": dict(faccia, rotation=90)}}
+    modello("tubo_centro", {"parent": "minecraft:block/block", "textures": tex, "elements": [centro]})
+    modello("tubo_braccio", {"parent": "minecraft:block/block", "textures": tex, "elements": [braccio]})
+    modello("tubo_oggetto", {"parent": "minecraft:block/block", "textures": tex,
+                             "elements": [centro, braccio, opposto]})
+    oggetto("tubo", "tubo_oggetto")
+    giri = {"north": {}, "south": {"y": 180}, "west": {"y": 270}, "east": {"y": 90},
+            "up": {"x": 270}, "down": {"x": 90}}
+    scrivi(ASSETS / "blockstates/tubo.json", {"multipart": [{"apply": {"model": B + "tubo_centro"}}] + [
+        {"when": {lato: "true"}, "apply": {"model": B + "tubo_braccio", **giro}} for lato, giro in giri.items()]})
+
+    # Pompa: guarda a nord; la freccia dei fianchi punta verso l'uscita.
+    modello("pompa", {"parent": "minecraft:block/block", "textures": {
+        "particle": "#lato", "uscita": B + "pompa_uscita", "ingresso": B + "pompa_ingresso"}, "elements": [
+        {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            "north": {"texture": "#uscita", "cullface": "north"},
+            "south": {"texture": "#ingresso", "cullface": "south"},
+            "up": {"texture": "#lato", "cullface": "up"},
+            "down": {"texture": "#lato", "cullface": "down", "rotation": 180},
+            "east": {"texture": "#lato", "cullface": "east", "rotation": 90},
+            "west": {"texture": "#lato", "cullface": "west", "rotation": 270}}}]})
+    for spia in SPIE:
+        modello(f"pompa_{spia}", {"parent": B + "pompa", "textures": {"lato": B + f"pompa_lato_{spia}"}})
+        modello(f"aspiratore_{spia}", {"parent": "minecraft:block/cube_all",
+                                       "textures": {"all": B + f"aspiratore_{spia}"}})
+    scrivi(ASSETS / "blockstates/pompa.json", {"variants": {
+        f"facing={lato},spia={spia}": {"model": B + f"pompa_{spia}", **giro}
+        for lato, giro in giri.items() for spia in SPIE}})
+    scrivi(ASSETS / "blockstates/aspiratore.json", {"variants": {
+        f"spia={spia}": {"model": B + f"aspiratore_{spia}"} for spia in SPIE}})
+    oggetto("pompa", "pompa_ferma")
+    oggetto("aspiratore", "aspiratore_ferma")
+
+    # Serbatoio: il gas dentro cresce con il livello e prende il colore dal contenuto.
+    lati = ("north", "south", "west", "east")
+    for livello in range(9):
+        elementi = []
+        if livello:
+            elementi.append({"from": [1, 1, 1], "to": [15, 1 + 14 * livello / 8, 15], "shade": False, "faces": {
+                l: {"texture": "#gas", "uv": [1, 1, 15, 15], "tintindex": 0} for l in lati + ("up",)}})
+        elementi.append({"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            **{l: {"texture": "#vetro", "cullface": l} for l in lati},
+            **{l: {"texture": "#cima", "cullface": l} for l in ("up", "down")}}})
+        modello(f"serbatoio_{livello}", {
+            "parent": "minecraft:block/block", "render_type": "minecraft:translucent", "textures": {
+                "vetro": B + "serbatoio", "cima": B + "serbatoio_cima", "gas": B + "gas_8",
+                "particle": B + "serbatoio_cima"}, "elements": elementi})
+    scrivi(ASSETS / "blockstates/serbatoio.json", {"variants": {
+        f"livello={n}": {"model": B + f"serbatoio_{n}"} for n in range(9)}})
+    oggetto("serbatoio", "serbatoio_0")
+
+    for luce, coda in ((False, "_spenta"), (True, "")):
+        for appesa, base in ((False, "template_lantern"), (True, "template_hanging_lantern")):
+            modello(f"lanterna_gas{coda}" + ("_appesa" if appesa else ""), {
+                "parent": f"minecraft:block/{base}", "render_type": "minecraft:cutout",
+                "textures": {"lantern": B + f"lanterna_gas{coda}"}})
+    scrivi(ASSETS / "blockstates/lanterna_gas.json", {"variants": {
+        f"carica={c},hanging={str(h).lower()}": {
+            "model": B + "lanterna_gas" + ("" if c else "_spenta") + ("_appesa" if h else "")}
+        for c in range(5) for h in (False, True)}})
+
+    for acceso in (False, True):
+        coda = "_acceso" if acceso else ""
+        modello(f"forno_gas{coda}", {"parent": "minecraft:block/orientable", "textures": {
+            "front": B + f"forno_gas_davanti{coda}", "side": B + "forno_gas_lato", "top": B + "forno_gas_cima"}})
+    scrivi(ASSETS / "blockstates/forno_gas.json", {"variants": {
+        f"facing={lato},lit={str(acceso).lower()}": {
+            "model": B + "forno_gas" + ("_acceso" if acceso else ""), **giri[lato]}
+        for lato in lati for acceso in (False, True)}})
+    oggetto("forno_gas", "forno_gas")
 
 
 def testi():
@@ -236,15 +525,43 @@ def testi():
     voce("death.attack.esalazioni.soffocamento_gas.player",
          "%1$s ha respirato troppo gas durante uno scontro con %2$s",
          "%1$s breathed in too much gas whilst fighting %2$s")
+    for id_, ita, ing, ita2, ing2 in (
+            ("ustione_vapore", "è finito lesso nel vapore", "was steamed",
+             "è finito lesso nel vapore durante uno scontro con", "was steamed whilst fighting"),
+            ("vapore_acido", "si è sciolto nel vapore acido", "dissolved in acid vapor",
+             "si è sciolto nel vapore acido durante uno scontro con", "dissolved in acid vapor whilst fighting")):
+        voce(f"death.attack.esalazioni.{id_}", f"%1$s {ita}", f"%1$s {ing}")
+        voce(f"death.attack.esalazioni.{id_}.player", f"%1$s {ita2} %2$s", f"%1$s {ing2} %2$s")
+    voce("item.esalazioni.maschera_ferro", "Maschera di ferro", "Iron Mask")
+    voce("item.esalazioni.maschera_ferro.aiuto",
+         "Evita soffocamento, offuscamento e rallentamento; si consuma mentre protegge",
+         "Prevents suffocation, blindness and slowness; wears out while protecting")
+    for id_, ita, ing in (("tubo", "Tubo del gas", "Gas Pipe"), ("pompa", "Pompa del gas", "Gas Pump"),
+                          ("aspiratore", "Aspiratore", "Gas Extractor"), ("serbatoio", "Serbatoio", "Gas Tank"),
+                          ("lanterna_gas", "Lanterna a gas", "Gas Lantern"),
+                          ("forno_gas", "Forno a gas", "Gas Furnace")):
+        voce(f"block.esalazioni.{id_}", ita, ing)
+    M = "messaggio.esalazioni."
+    voce(M + "vuoto", "Vuoto", "Empty")
+    voce(M + "contenuto", "%1$s: %2$s/%3$s", "%1$s: %2$s/%3$s")
+    voce(M + "macchina.ferma", "In attesa: niente gas da spostare", "Waiting: no gas to move")
+    voce(M + "macchina.attiva", "In funzione", "Running")
+    voce(M + "macchina.ostruita", "Ferma: l'uscita è bloccata", "Stopped: the output is blocked")
+    voce(M + "macchina.spenta", "Spenta dalla redstone", "Turned off by redstone")
+    voce(M + "aspiratore", "%1$s · Filtro: %2$s", "%1$s · Filter: %2$s")
+    voce(M + "filtro.tutti", "tutti i gas", "all gases")
+    voce(M + "lanterna.vuota", "Vuota: usa un'ampolla di grisù", "Empty: use a flask of firedamp")
+    voce(M + "forno.velocita", "Velocità: cresce finché il forno resta acceso",
+         "Speed: increases while the furnace stays lit")
     scrivi(ASSETS / "lang/it_it.json", it)
     scrivi(ASSETS / "lang/en_us.json", en)
 
 
-def ricetta(nome, categoria, schema, chiavi, sblocco):
+def ricetta(nome, categoria, schema, chiavi, sblocco, quanti=1):
     oggetto = f"esalazioni:{nome}"
     scrivi(DATI / f"esalazioni/recipes/{nome}.json", {
         "type": "minecraft:crafting_shaped", "category": categoria, "pattern": schema,
-        "key": chiavi, "result": {"item": oggetto}})
+        "key": chiavi, "result": {"item": oggetto, **({"count": quanti} if quanti > 1 else {})}})
     # Senza questo avanzamento la ricetta non comparirebbe nel libro.
     scrivi(DATI / f"esalazioni/advancements/recipes/{nome}.json", {
         "parent": "minecraft:recipes/root",
@@ -263,6 +580,40 @@ def dati():
     ricetta("maschera_stoffa", "equipment", ["F F", "LCL"], {
         "F": {"tag": "forge:string"}, "L": {"tag": "minecraft:wool"}, "C": {"tag": "minecraft:coals"}},
         {"tag": "minecraft:wool"})
+    ferro, rame, pannello = ({"tag": "forge:ingots/iron"}, {"tag": "forge:ingots/copper"},
+                             {"tag": "forge:glass_panes"})
+    tubo, polvere = {"item": "esalazioni:tubo"}, {"tag": "forge:dusts/redstone"}
+    ha_tubo = {"items": ["esalazioni:tubo"]}
+    ricetta("tubo", "redstone", ["RVR"], {"R": rame, "V": pannello}, {"tag": "forge:ingots/copper"}, 4)
+    ricetta("pompa", "redstone", [" F ", "TPT", "FRF"], {
+        "F": ferro, "T": tubo, "P": {"item": "minecraft:piston"}, "R": polvere}, ha_tubo)
+    ricetta("aspiratore", "redstone", ["SHS", "RTR"], {
+        "S": {"item": "minecraft:iron_bars"}, "H": {"item": "minecraft:hopper"}, "R": polvere, "T": tubo}, ha_tubo)
+    ricetta("serbatoio", "redstone", ["FVF", "V V", "FVF"], {
+        "F": ferro, "V": {"tag": "forge:glass"}}, ha_tubo)
+    ricetta("lanterna_gas", "building", [" P ", "VBV", " P "], {
+        "P": {"tag": "forge:nuggets/iron"}, "V": pannello, "B": {"item": "minecraft:glass_bottle"}},
+        {"items": ["esalazioni:ampolla_grisu"]})
+    ricetta("maschera_ferro", "equipment", ["FVF", "FMF", " C "], {
+        "F": ferro, "V": pannello, "M": {"item": "esalazioni:maschera_stoffa"}, "C": {"tag": "minecraft:coals"}},
+        {"items": ["esalazioni:maschera_stoffa"]})
+    ricetta("forno_gas", "misc", ["FFF", "FXF", "FTF"], {
+        "F": ferro, "X": {"item": "minecraft:furnace"}, "T": tubo}, ha_tubo)
+    macchine = ["tubo", "pompa", "aspiratore", "serbatoio", "lanterna_gas", "forno_gas"]
+    for nome in macchine:
+        voce = {"type": "minecraft:item", "name": f"esalazioni:{nome}"}
+        if nome == "serbatoio":  # il contenuto resta nell'oggetto
+            voce["functions"] = [{"function": "minecraft:copy_nbt", "source": "block_entity", "ops": [
+                {"source": c, "target": f"BlockEntityTag.{c}", "op": "replace"} for c in ("gas", "quantita")]}]
+        scrivi(DATI / f"esalazioni/loot_tables/blocks/{nome}.json", {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "entries": [voce], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    scrivi(DATI / "minecraft/tags/blocks/mineable/pickaxe.json", {"values": [f"esalazioni:{n}" for n in macchine]})
+    scrivi(DATI / "esalazioni/tags/blocks/spenti_dalla_mofeta.json", {"values": [
+        "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch"]})
+    for danno in ("ustione_vapore", "vapore_acido"):
+        scrivi(DATI / f"esalazioni/damage_type/{danno}.json",
+               {"message_id": f"esalazioni.{danno}", "scaling": "never", "exhaustion": 0.1})
+    scrivi(DATI / "minecraft/tags/damage_type/is_fire.json", {"values": ["esalazioni:ustione_vapore"]})
     scrivi(DATI / "esalazioni/tags/blocks/inneschi.json", {"values": [
         "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
         "#minecraft:fire", "#minecraft:campfires", "minecraft:lava", "esalazioni:gas_ardente"]})
@@ -272,8 +623,9 @@ def dati():
         "minecraft:warden", "minecraft:ender_dragon"]})
     scrivi(DATI / "esalazioni/damage_type/soffocamento_gas.json",
            {"message_id": "esalazioni.soffocamento_gas", "scaling": "never", "exhaustion": 0.0})
-    for tag in ("bypasses_armor", "no_impact"):
-        scrivi(DATI / f"minecraft/tags/damage_type/{tag}.json", {"values": ["esalazioni:soffocamento_gas"]})
+    scrivi(DATI / "minecraft/tags/damage_type/bypasses_armor.json", {"values": ["esalazioni:soffocamento_gas"]})
+    scrivi(DATI / "minecraft/tags/damage_type/no_impact.json", {"values": [
+        "esalazioni:soffocamento_gas", "esalazioni:ustione_vapore", "esalazioni:vapore_acido"]})
     scrivi(DATI / "esalazioni/worldgen/configured_feature/sacca_gas.json",
            {"type": "esalazioni:sacca_gas", "config": {}})
     scrivi(DATI / "esalazioni/worldgen/placed_feature/sacca_gas.json",
@@ -310,6 +662,8 @@ if __name__ == "__main__":
     texture_gas()
     texture_oggetti()
     texture_armatura()
+    texture_macchine()
+    texture_schermata()
     modelli()
     testi()
     dati()

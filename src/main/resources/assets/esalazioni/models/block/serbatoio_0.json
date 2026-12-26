@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "vetro": "esalazioni:block/serbatoio",
+    "cima": "esalazioni:block/serbatoio_cima",
+    "gas": "esalazioni:block/gas_8",
+    "particle": "esalazioni:block/serbatoio_cima"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#vetro",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#vetro",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#vetro",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#vetro",
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#cima",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#cima",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "variants": {
+    "facing=north,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma"
+    },
+    "facing=north,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva"
+    },
+    "facing=north,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita"
+    },
+    "facing=south,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma",
+      "y": 180
+    },
+    "facing=south,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva",
+      "y": 180
+    },
+    "facing=south,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita",
+      "y": 180
+    },
+    "facing=west,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma",
+      "y": 270
+    },
+    "facing=west,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva",
+      "y": 270
+    },
+    "facing=west,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita",
+      "y": 270
+    },
+    "facing=east,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma",
+      "y": 90
+    },
+    "facing=east,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva",
+      "y": 90
+    },
+    "facing=east,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita",
+      "y": 90
+    },
+    "facing=up,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma",
+      "x": 270
+    },
+    "facing=up,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva",
+      "x": 270
+    },
+    "facing=up,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita",
+      "x": 270
+    },
+    "facing=down,spia=ferma": {
+      "model": "esalazioni:block/pompa_ferma",
+      "x": 90
+    },
+    "facing=down,spia=attiva": {
+      "model": "esalazioni:block/pompa_attiva",
+      "x": 90
+    },
+    "facing=down,spia=ostruita": {
+      "model": "esalazioni:block/pompa_ostruita",
+      "x": 90
+    }
+  }
+}

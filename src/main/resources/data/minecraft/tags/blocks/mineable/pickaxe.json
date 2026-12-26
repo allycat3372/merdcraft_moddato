@@ -1,0 +1,10 @@
+{
+  "values": [
+    "esalazioni:tubo",
+    "esalazioni:pompa",
+    "esalazioni:aspiratore",
+    "esalazioni:serbatoio",
+    "esalazioni:lanterna_gas",
+    "esalazioni:forno_gas"
+  ]
+}

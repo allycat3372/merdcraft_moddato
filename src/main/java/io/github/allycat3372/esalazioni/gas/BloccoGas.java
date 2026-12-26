@@ -69,13 +69,21 @@ public class BloccoGas extends Block {
         MotoGas.aggiorna(this, stato, level, pos, caso);
     }
 
-    // --- Il gas in fiamme scotta ---
+    /** Un blocco o un liquido prende il posto del gas: a fine tick il gas si sposta lì accanto. */
+    @Override
+    public void onRemove(BlockState stato, Level level, BlockPos pos, BlockState nuovo, boolean mosso) {
+        if (level instanceof ServerLevel server && !nuovo.isAir() && !(nuovo.getBlock() instanceof BloccoGas)) {
+            Rilascio.aFineTick(server, pos, tipo, stato.getValue(CONCENTRAZIONE));
+        }
+        super.onRemove(stato, level, pos, nuovo, mosso);
+    }
+
+    // --- Gas che fanno male al contatto ---
 
     @Override
     public void entityInside(BlockState stato, Level level, BlockPos pos, Entity entita) {
-        if (!level.isClientSide && tipo.fuoco == Infiammabilita.FIAMMA && !entita.fireImmune()) {
-            entita.setSecondsOnFire(3);
-            entita.hurt(level.damageSources().inFire(), 1.0F);
+        if (!level.isClientSide && tipo.contatto != TipoGas.Contatto.NESSUNO) {
+            Effetti.contatto(tipo.contatto, level, entita);
         }
     }
 

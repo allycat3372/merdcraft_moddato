@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SHS",
+    "RTR"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:iron_bars"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "T": {
+      "item": "esalazioni:tubo"
+    }
+  },
+  "result": {
+    "item": "esalazioni:aspiratore"
+  }
+}

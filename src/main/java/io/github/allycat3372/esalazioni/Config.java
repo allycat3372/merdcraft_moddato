@@ -6,6 +6,14 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class Config {
     public static final ForgeConfigSpec.DoubleValue SACCHE_GRISU;
     public static final ForgeConfigSpec.DoubleValue SACCHE_GAS_ROGGIO;
+    public static final ForgeConfigSpec.DoubleValue SACCHE_MOFETA;
+    public static final ForgeConfigSpec.DoubleValue SACCHE_FUMI_NITROSI;
+    public static final ForgeConfigSpec.IntValue POLVERE_PER_MINERALE;
+    public static final ForgeConfigSpec.BooleanValue VAPORE_DA_LAVA;
+    public static final ForgeConfigSpec.BooleanValue VELENO;
+    public static final ForgeConfigSpec.BooleanValue DANNI_DA_CONTATTO;
+    public static final ForgeConfigSpec.IntValue UNITA_PER_CICLO;
+    public static final ForgeConfigSpec.BooleanValue SOVRAPRESSIONE;
     public static final ForgeConfigSpec.DoubleValue POTENZA_ESPLOSIONI;
     public static final ForgeConfigSpec.BooleanValue ESPLOSIONI_DISTRUGGONO;
     public static final ForgeConfigSpec.IntValue ESPLOSIONI_PER_TICK;
@@ -27,11 +35,27 @@ public final class Config {
         SACCHE_GAS_ROGGIO = b
                 .comment("Quante sacche di gas roggio per chunk, in media. 0 = nessuna.")
                 .defineInRange("saccheGasRoggioPerChunk", 0.33, 0.0, 16.0);
+        SACCHE_MOFETA = b
+                .comment("Quante sacche di mofeta per chunk, in media. 0 = nessuna.")
+                .defineInRange("saccheMofetaPerChunk", 0.15, 0.0, 16.0);
+        SACCHE_FUMI_NITROSI = b
+                .comment("Quante sacche di fumi nitrosi per chunk, in media. 0 = nessuna.")
+                .defineInRange("saccheFumiNitrosiPerChunk", 0.15, 0.0, 16.0);
         b.pop();
 
-        b.comment("Esplosioni del gas roggio.").push("esplosioni");
+        b.comment("Gas che nascono da altri eventi.").push("reazioni");
+        POLVERE_PER_MINERALE = b
+                .comment("Unita' di polvere di carbone liberate rompendo un minerale di carbone. 0 = nessuna.")
+                .defineInRange("polverePerMinerale", 4, 0, 8);
+        VAPORE_DA_LAVA = b
+                .comment("L'acqua che spegne la lava produce vapore.")
+                .define("vaporeDaLava", true);
+        b.pop();
+
+        b.comment("Esplosioni dei gas.").push("esplosioni");
         POTENZA_ESPLOSIONI = b
-                .comment("Forza di base. Con 2.0 il gas piu' denso arriva a 2.5 (un creeper vale 3, la TNT 4).")
+                .comment("Forza di base. Con 2.0 il gas roggio piu' denso arriva a 2.5 (un creeper vale 3, la TNT 4).",
+                        "La polvere di carbone vale una volta e mezza.")
                 .defineInRange("potenza", 2.0, 0.0, 10.0);
         ESPLOSIONI_DISTRUGGONO = b
                 .comment("Se false, le esplosioni feriscono ma non rompono blocchi.",
@@ -53,8 +77,23 @@ public final class Config {
                 .comment("Alcuni gas tolgono la vista (effetto Cecita').")
                 .define("offuscamento", true);
         RALLENTAMENTO = b
-                .comment("Alcuni gas rallentano (effetto Lentezza). Nessuno dei gas attuali lo usa.")
+                .comment("Alcuni gas rallentano (effetto Lentezza).")
                 .define("rallentamento", true);
+        VELENO = b
+                .comment("Alcuni gas avvelenano.")
+                .define("veleno", true);
+        DANNI_DA_CONTATTO = b
+                .comment("Il vapore scotta e il vapore acido corrode chi li tocca.")
+                .define("danniDaContatto", true);
+        b.pop();
+
+        b.comment("Pompe e aspiratori.").push("macchine");
+        UNITA_PER_CICLO = b
+                .comment("Unita' di gas spostate da ogni macchina ogni mezzo secondo.")
+                .defineInRange("unitaPerCiclo", 8, 1, 64);
+        SOVRAPRESSIONE = b
+                .comment("Se true, una pompa rimasta ostruita per 30 secondi esplode.")
+                .define("sovrapressione", false);
         b.pop();
 
         b.comment("Prestazioni del server.").push("prestazioni");

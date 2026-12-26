@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "RVR"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:ingots/copper"
+    },
+    "V": {
+      "tag": "forge:glass_panes"
+    }
+  },
+  "result": {
+    "item": "esalazioni:tubo",
+    "count": 4
+  }
+}

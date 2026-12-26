@@ -40,9 +40,11 @@ public class SaccaGas extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = contesto.level();
         RandomSource caso = contesto.random();
         BlockPos origine = contesto.origin();
-        boolean grisu = genera(level, caso, origine, TipoGas.GRISU, Config.SACCHE_GRISU.get(), -32, 48);
-        boolean roggio = genera(level, caso, origine, TipoGas.GAS_ROGGIO, Config.SACCHE_GAS_ROGGIO.get(), -60, 0);
-        return grisu || roggio;
+        boolean fatto = genera(level, caso, origine, TipoGas.GRISU, Config.SACCHE_GRISU.get(), -32, 48);
+        fatto |= genera(level, caso, origine, TipoGas.GAS_ROGGIO, Config.SACCHE_GAS_ROGGIO.get(), -60, 0);
+        fatto |= genera(level, caso, origine, TipoGas.MOFETA, Config.SACCHE_MOFETA.get(), -60, 20);
+        fatto |= genera(level, caso, origine, TipoGas.FUMI_NITROSI, Config.SACCHE_FUMI_NITROSI.get(), -60, -10);
+        return fatto;
     }
 
     private static boolean genera(WorldGenLevel level, RandomSource caso, BlockPos origine, TipoGas tipo,

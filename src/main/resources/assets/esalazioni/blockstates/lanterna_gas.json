@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "carica=0,hanging=false": {
+      "model": "esalazioni:block/lanterna_gas_spenta"
+    },
+    "carica=0,hanging=true": {
+      "model": "esalazioni:block/lanterna_gas_spenta_appesa"
+    },
+    "carica=1,hanging=false": {
+      "model": "esalazioni:block/lanterna_gas"
+    },
+    "carica=1,hanging=true": {
+      "model": "esalazioni:block/lanterna_gas_appesa"
+    },
+    "carica=2,hanging=false": {
+      "model": "esalazioni:block/lanterna_gas"
+    },
+    "carica=2,hanging=true": {
+      "model": "esalazioni:block/lanterna_gas_appesa"
+    },
+    "carica=3,hanging=false": {
+      "model": "esalazioni:block/lanterna_gas"
+    },
+    "carica=3,hanging=true": {
+      "model": "esalazioni:block/lanterna_gas_appesa"
+    },
+    "carica=4,hanging=false": {
+      "model": "esalazioni:block/lanterna_gas"
+    },
+    "carica=4,hanging=true": {
+      "model": "esalazioni:block/lanterna_gas_appesa"
+    }
+  }
+}

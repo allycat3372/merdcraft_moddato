@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " P ",
+    "VBV",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:nuggets/iron"
+    },
+    "V": {
+      "tag": "forge:glass_panes"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "esalazioni:lanterna_gas"
+  }
+}

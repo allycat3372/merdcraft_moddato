@@ -1,0 +1,6 @@
+{
+  "parent": "esalazioni:block/pompa",
+  "textures": {
+    "lato": "esalazioni:block/pompa_lato_ostruita"
+  }
+}
