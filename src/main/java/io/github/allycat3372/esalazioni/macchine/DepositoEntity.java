@@ -36,6 +36,11 @@ public abstract class DepositoEntity extends BlockEntity implements NodoGas {
     }
 
     @Override
+    public boolean pieno(TipoGas nuovo) {
+        return quantita == capienza && accetta(nuovo);
+    }
+
+    @Override
     public int inserisci(TipoGas nuovo, int unita, boolean prova) {
         int messe = accetta(nuovo) ? Math.min(unita, capienza - quantita) : 0;
         if (!prova && messe > 0) {

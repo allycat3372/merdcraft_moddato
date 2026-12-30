@@ -15,10 +15,12 @@ public abstract class MacchinaEntity extends BlockEntity {
     /** Cicli a vuoto prima di mostrarsi ferma: evita che la spia lampeggi. */
     private static final int PAZIENZA = 4;
 
-    /** Esito di un ciclo: gas spostato, niente da spostare, uscita bloccata. */
-    protected enum Esito { SPOSTATO, NIENTE, BLOCCATO }
+    /** Esito di un ciclo: gas spostato, niente da spostare, destinazione piena, uscita bloccata. */
+    protected enum Esito { SPOSTATO, NIENTE, PIENO, BLOCCATO }
 
     private int aVuoto;
+    /** Ultimo ciclo fermo solo per mancanza di posto: cambia il messaggio, non la spia. */
+    private boolean piena;
 
     protected MacchinaEntity(BlockEntityType<?> genere, BlockPos pos, BlockState stato) {
         super(genere, pos, stato);
@@ -35,6 +37,7 @@ public abstract class MacchinaEntity extends BlockEntity {
             return;
         }
         Esito esito = macchina.lavora(level, stato, Config.UNITA_PER_CICLO.get());
+        macchina.piena = esito == Esito.PIENO;
         if (esito == Esito.NIENTE) {
             if (++macchina.aVuoto >= PAZIENZA) {
                 macchina.mostra(stato, BloccoMacchina.Spia.FERMA);
@@ -45,6 +48,10 @@ public abstract class MacchinaEntity extends BlockEntity {
                     : BloccoMacchina.Spia.OSTRUITA);
         }
         macchina.fineCiclo(level, esito);
+    }
+
+    boolean piena() {
+        return piena;
     }
 
     private void mostra(BlockState stato, BloccoMacchina.Spia spia) {

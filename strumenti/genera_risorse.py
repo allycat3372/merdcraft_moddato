@@ -87,20 +87,37 @@ def rumore(seme, lato=16):
 
 def texture_gas():
     nube = rumore(7)
+    caso = random.Random(8)
+    # Fiocchi irregolari, più densi e chiari: fanno riconoscere il gas anche quando è rado.
+    forme = [[(0, 0), (1, 0), (0, 1), (1, 1)], [(0, 0), (1, 0), (2, 0), (1, 1)], [(0, 0), (0, 1), (1, 1)],
+             [(0, 0), (1, 0)], [(0, 0)]]
+    punti = set()
+    for x in (0, 4, 8, 12):
+        for y in (0, 5, 10):
+            x0, y0 = x + caso.randrange(4), y + caso.randrange(5)
+            punti |= {((x0 + dx) % 16, (y0 + dy) % 16) for dx, dy in caso.choice(forme)}
     for c in range(1, 9):
-        opacita = 22 + 17 * c  # più concentrato = più visibile
+        velo, fiocco = 48 + 11 * c, 140 + 7 * c  # mai un muro: al massimo 136 e 196 su 255
         salva_png(ASSETS / f"textures/block/gas_{c}.png",
-                  [[(g := 200 + int(55 * q), g, g, int(opacita * (0.65 + 0.35 * q))) for q in riga]
-                   for riga in nube])
-    # Fiamma animata: 8 fotogrammi di nuvola che scorre verso l'alto, già a colori.
-    nube = rumore(21)
+                  [[(255, 255, 255, fiocco) if (x, y) in punti else
+                    (g := 180 + int(60 * q), g, g, int(velo * (0.7 + 0.3 * q)))
+                    for x, q in enumerate(riga)] for y, riga in enumerate(nube)])
+    texture_fiamma()
+
+
+def texture_fiamma():
+    """Sbuffo tondo dai bordi frastagliati, 32x32, 8 fotogrammi che salgono; fuori è trasparente."""
+    nube = rumore(21, 32)
     righe = []
     for f in range(8):
-        for y in range(16):
+        for y in range(32):
             riga = []
-            for x in range(16):
-                q = nube[(y + 2 * f) % 16][(x + (1 if f % 4 > 1 else 0)) % 16]
-                riga.append((255, 90 + int(150 * q), int(110 * q * q), 130 + int(90 * q)))
+            for x in range(32):
+                q = nube[(y + 4 * f) % 32][x]
+                raggio = math.hypot(x - 15.5, (y - 16.5) * 0.9) / 15.5
+                forza = max(0.0, min(1.0, (0.55 + 0.9 * q - raggio) * 1.8))
+                caldo = max(0.0, min(1.0, q * 1.3 - raggio * 0.7))
+                riga.append((255, 80 + int(170 * caldo), int(150 * caldo * caldo), int(215 * forza)))
             righe.append(riga)
     salva_png(ASSETS / "textures/block/gas_ardente.png", righe)
     scrivi(ASSETS / "textures/block/gas_ardente.png.mcmeta", {"animation": {"frametime": 3}})
@@ -445,25 +462,41 @@ def scrivi(percorso, dati):
     percorso.write_text(json.dumps(dati, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def modello_fiamma():
+    """Tre lamine incrociate invece di un cubo: niente spigoli, i blocchi vicini si sfumano."""
+    def lamina(da, a, lati, asse=None, angolo=45):
+        elemento = {"from": da, "to": a, "shade": False, "forge_data": {"block_light": 15, "sky_light": 15},
+                    "faces": {l: {"texture": "#gas", "uv": [0, 0, 16, 16]} for l in lati}}
+        if asse:
+            elemento["rotation"] = {"origin": [8, 8, 8], "axis": asse, "angle": angolo, "rescale": False}
+        return elemento
+    return {"parent": "minecraft:block/block", "ambientocclusion": False, "render_type": "minecraft:translucent",
+            "textures": {"particle": "#gas", "gas": "esalazioni:block/gas_ardente"}, "elements": [
+                lamina([-3, -3, 8], [19, 19, 8], ("north", "south"), "y"),
+                lamina([8, -3, -3], [8, 19, 19], ("east", "west"), "y"),
+                lamina([-2, 7, -2], [18, 7, 18], ("up", "down"), "y", 22.5)]}
+
+
 def modelli():
     facce = {l: {"texture": "#gas", "cullface": l, "tintindex": 0}
              for l in ("down", "up", "north", "south", "west", "east")}
     cubo = {"parent": "minecraft:block/block", "ambientocclusion": False,
             "render_type": "minecraft:translucent", "textures": {"particle": "#gas"},
-            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "shade": False, "faces": facce}]}
+            # Un filo di luce propria: nel buio il gas si intravede senza illuminare nulla.
+            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "shade": False, "faces": facce,
+                          "forge_data": {"block_light": 5}}]}
     scrivi(ASSETS / "models/block/gas.json", cubo)
-    senza_tinta = json.loads(json.dumps(cubo))
-    for f in senza_tinta["elements"][0]["faces"].values():
-        del f["tintindex"]
-    senza_tinta["textures"]["gas"] = "esalazioni:block/gas_ardente"
-    scrivi(ASSETS / "models/block/gas_ardente.json", senza_tinta)
+    scrivi(ASSETS / "models/block/gas_ardente.json", modello_fiamma())
     for c in range(1, 9):
         scrivi(ASSETS / f"models/block/gas_{c}.json",
                {"parent": "esalazioni:block/gas", "textures": {"gas": f"esalazioni:block/gas_{c}"}})
     for id_, _, _, bottiglia in GAS:
         fiamma = id_ == "gas_ardente"
+        giri = [{"model": "esalazioni:block/gas_ardente", "y": y} for y in (0, 90, 180, 270)]
         scrivi(ASSETS / f"blockstates/{id_}.json", {"variants": {
-            f"concentrazione={c}": {"model": "esalazioni:block/" + ("gas_ardente" if fiamma else f"gas_{c}")}
+            f"concentrazione={c}": giri if fiamma else
+            # ruotato a caso in base al posto, così i fiocchi non si ripetono in fila
+            [{"model": f"esalazioni:block/gas_{c}", "y": y} for y in (0, 90, 180, 270)]
             for c in range(1, 9)}})
         scrivi(ASSETS / f"models/item/{id_}.json",
                {"parent": "esalazioni:block/" + ("gas_ardente" if fiamma else "gas_8")})

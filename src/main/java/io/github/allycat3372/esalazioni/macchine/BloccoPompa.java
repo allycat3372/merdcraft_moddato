@@ -1,12 +1,18 @@
 package io.github.allycat3372.esalazioni.macchine;
 
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -33,10 +39,16 @@ public class BloccoPompa extends BloccoMacchina {
         builder.add(FACING);
     }
 
-    /** Spinge nella direzione in cui guarda chi la piazza. */
+    /** Spinge dove guarda chi la piazza: in orizzontale, o anche su e giù se è accovacciato. */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext contesto) {
-        return defaultBlockState().setValue(FACING, contesto.getNearestLookingDirection());
+        return defaultBlockState().setValue(FACING, contesto.isSecondaryUseActive()
+                ? contesto.getNearestLookingDirection() : contesto.getHorizontalDirection());
+    }
+
+    @Override
+    public void appendHoverText(ItemStack pila, BlockGetter level, List<Component> righe, TooltipFlag modo) {
+        righe.add(Component.translatable("block.esalazioni.pompa.aiuto").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

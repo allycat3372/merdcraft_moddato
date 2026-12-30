@@ -1,5 +1,13 @@
 # Novità
 
+## 0.4.0 — 2026-12-30
+- Gas più visibili anche quando sono radi: fiocchi, poche particelle e un filo di
+  luce nel buio. Grisù e mofeta hanno un colore più acceso.
+- Le macchine distinguono la destinazione piena dall'uscita bloccata.
+- La pompa si piazza in orizzontale; su o giù solo da accovacciati.
+- Il gas in fiamme ha l'aspetto di fiamme invece che di cubi.
+- I mondi della 0.3.1 si aprono senza perdere nulla.
+
 ## 0.3.1 — 2026-12-30
 - Corretto: la scheggia luminosa ha sottotitoli suoi (prima il gioco scriveva
   "Palla di neve lanciata" e "Blocco distrutto").

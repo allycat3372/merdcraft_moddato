@@ -49,6 +49,9 @@
           "cullface": "east",
           "tintindex": 0
         }
+      },
+      "forge_data": {
+        "block_light": 5
       }
     }
   ]

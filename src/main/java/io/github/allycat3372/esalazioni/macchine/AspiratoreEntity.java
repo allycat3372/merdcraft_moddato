@@ -61,7 +61,12 @@ public class AspiratoreEntity extends MacchinaEntity {
                 break;
             }
         }
-        return resto < unita ? Esito.SPOSTATO : Esito.BLOCCATO;
+        if (resto < unita) {
+            return Esito.SPOSTATO;
+        }
+        boolean pieno = celle.stream().map(CellaAria::gas)
+                .anyMatch(tipo -> tipo != null && nodi.stream().anyMatch(nodo -> nodo.pieno(tipo)));
+        return pieno ? Esito.PIENO : Esito.BLOCCATO;
     }
 
     private List<CellaAria> celleConGas(ServerLevel level) {

@@ -8,12 +8,12 @@ import net.minecraft.core.Direction;
  */
 public enum TipoGas {
     //               id                 colore    peso passo fuoco                     forza aria  offusca rallenta avvelena dissipa contatto
-    GRISU(           "grisu",           0x9DBB8A,  -1,  8, Infiammabilita.INFIAMMABILE, 0,    0.5F, false, false, false, 0, Contatto.NESSUNO),
+    GRISU(           "grisu",           0x86E0A4,  -1,  8, Infiammabilita.INFIAMMABILE, 0,    0.5F, false, false, false, 0, Contatto.NESSUNO),
     GAS_ROGGIO(      "gas_roggio",      0xA8432F,   1,  8, Infiammabilita.ESPLOSIVO,    1,    2.0F, true,  false, false, 0, Contatto.NESSUNO),
     FUMO(            "fumo",            0x55565C,  -2,  4, Infiammabilita.NESSUNA,      0,    1.0F, true,  false, false, 4, Contatto.NESSUNO),
     GAS_ARDENTE(     "gas_ardente",     0xFF9A3C,  -3,  4, Infiammabilita.FIAMMA,       0,    0.0F, false, false, false, 1, Contatto.FUOCO),
     POLVERE_CARBONE( "polvere_carbone", 0x2E2A28,   0,  6, Infiammabilita.ESPLOSIVO,    1.5F, 1.0F, false, false, false, 2, Contatto.NESSUNO),
-    MOFETA(          "mofeta",          0x35323F,   3,  8, Infiammabilita.NESSUNA,      0,    4.0F, false, true,  false, 0, Contatto.NESSUNO),
+    MOFETA(          "mofeta",          0x7630C8,   3,  8, Infiammabilita.NESSUNA,      0,    4.0F, false, true,  false, 0, Contatto.NESSUNO),
     VAPORE(          "vapore",          0xE6EEF2,  -4,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 3, Contatto.USTIONE),
     FUMI_NITROSI(    "fumi_nitrosi",    0xB5722A,   2,  8, Infiammabilita.NESSUNA,      0,    0.0F, false, false, true,  0, Contatto.NESSUNO),
     VAPORE_ACIDO(    "vapore_acido",    0xC4D644,  -5,  4, Infiammabilita.NESSUNA,      0,    0.0F, false, false, false, 4, Contatto.ACIDO),

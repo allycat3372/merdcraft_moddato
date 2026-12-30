@@ -90,6 +90,13 @@ public final class Rete implements NodoGas {
         return tipo;
     }
 
+    /** Piena se lo è una destinazione; un tratto di tubi senza uscita conta invece come bloccato. */
+    @Override
+    public boolean pieno(TipoGas tipo) {
+        TipoGas presente = neiTubi();
+        return (presente == null || presente == tipo) && depositi.stream().anyMatch(d -> d.pieno(tipo));
+    }
+
     @Override
     public int inserisci(TipoGas tipo, int quantita, boolean prova) {
         if (!prova) {

@@ -15,4 +15,9 @@ public interface NodoGas {
 
     /** Restituisce le unità prelevate. */
     int estrai(TipoGas tipo, int quantita, boolean prova);
+
+    /** Vero se rifiuta questo gas solo perché un serbatoio o un forno non ha più posto. */
+    default boolean pieno(TipoGas tipo) {
+        return false;
+    }
 }

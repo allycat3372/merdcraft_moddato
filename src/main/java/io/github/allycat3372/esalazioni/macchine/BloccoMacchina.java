@@ -45,8 +45,11 @@ public abstract class BloccoMacchina extends Block implements EntityBlock, Blocc
                 MacchinaEntity.tick((ServerLevel) l, pos, s, (MacchinaEntity) entita);
     }
 
-    protected static Component descrizione(Level level, BlockPos pos, BlockState stato) {
+    public static Component descrizione(Level level, BlockPos pos, BlockState stato) {
         String chiave = level.hasNeighborSignal(pos) ? "spenta" : stato.getValue(SPIA).getSerializedName();
+        if (chiave.equals("ostruita") && level.getBlockEntity(pos) instanceof MacchinaEntity m && m.piena()) {
+            chiave = "piena";
+        }
         return Component.translatable("messaggio.esalazioni.macchina." + chiave);
     }
 }

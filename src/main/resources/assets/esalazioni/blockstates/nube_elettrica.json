@@ -1,28 +1,148 @@
 {
   "variants": {
-    "concentrazione=1": {
-      "model": "esalazioni:block/gas_1"
-    },
-    "concentrazione=2": {
-      "model": "esalazioni:block/gas_2"
-    },
-    "concentrazione=3": {
-      "model": "esalazioni:block/gas_3"
-    },
-    "concentrazione=4": {
-      "model": "esalazioni:block/gas_4"
-    },
-    "concentrazione=5": {
-      "model": "esalazioni:block/gas_5"
-    },
-    "concentrazione=6": {
-      "model": "esalazioni:block/gas_6"
-    },
-    "concentrazione=7": {
-      "model": "esalazioni:block/gas_7"
-    },
-    "concentrazione=8": {
-      "model": "esalazioni:block/gas_8"
-    }
+    "concentrazione=1": [
+      {
+        "model": "esalazioni:block/gas_1",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_1",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_1",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_1",
+        "y": 270
+      }
+    ],
+    "concentrazione=2": [
+      {
+        "model": "esalazioni:block/gas_2",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_2",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_2",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_2",
+        "y": 270
+      }
+    ],
+    "concentrazione=3": [
+      {
+        "model": "esalazioni:block/gas_3",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_3",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_3",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_3",
+        "y": 270
+      }
+    ],
+    "concentrazione=4": [
+      {
+        "model": "esalazioni:block/gas_4",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_4",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_4",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_4",
+        "y": 270
+      }
+    ],
+    "concentrazione=5": [
+      {
+        "model": "esalazioni:block/gas_5",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_5",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_5",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_5",
+        "y": 270
+      }
+    ],
+    "concentrazione=6": [
+      {
+        "model": "esalazioni:block/gas_6",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_6",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_6",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_6",
+        "y": 270
+      }
+    ],
+    "concentrazione=7": [
+      {
+        "model": "esalazioni:block/gas_7",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_7",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_7",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_7",
+        "y": 270
+      }
+    ],
+    "concentrazione=8": [
+      {
+        "model": "esalazioni:block/gas_8",
+        "y": 0
+      },
+      {
+        "model": "esalazioni:block/gas_8",
+        "y": 90
+      },
+      {
+        "model": "esalazioni:block/gas_8",
+        "y": 180
+      },
+      {
+        "model": "esalazioni:block/gas_8",
+        "y": 270
+      }
+    ]
   }
 }

@@ -30,7 +30,10 @@ public class PompaEntity extends MacchinaEntity {
             return Esito.NIENTE;
         }
         NodoGas uscita = nodo(level, davanti, worldPosition.relative(verso));
-        return sposta(sorgente, uscita, tipo, unita) > 0 ? Esito.SPOSTATO : Esito.BLOCCATO;
+        if (sposta(sorgente, uscita, tipo, unita) > 0) {
+            return Esito.SPOSTATO;
+        }
+        return uscita.pieno(tipo) ? Esito.PIENO : Esito.BLOCCATO;
     }
 
     private static NodoGas nodo(ServerLevel level, Rete.Memoria memoria, BlockPos pos) {
@@ -40,7 +43,7 @@ public class PompaEntity extends MacchinaEntity {
 
     @Override
     protected void fineCiclo(ServerLevel level, Esito esito) {
-        cicliOstruita = esito == Esito.BLOCCATO ? cicliOstruita + 1 : 0;
+        cicliOstruita = esito == Esito.BLOCCATO || esito == Esito.PIENO ? cicliOstruita + 1 : 0;
         if (cicliOstruita >= CICLI_PRIMA_DI_SCOPPIARE && Config.SOVRAPRESSIONE.get()) {
             level.removeBlock(worldPosition, false);
             Combustione.scoppio(level, worldPosition, 2.0F);

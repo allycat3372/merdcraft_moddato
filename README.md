@@ -4,7 +4,7 @@ Mod per **Minecraft 1.20.1 (Forge)** che riempie il sottosuolo di gas: alcuni
 salgono e bruciano, altri si raccolgono in basso ed esplodono. Una torcia nel
 posto sbagliato può far saltare una galleria.
 
-Versione 0.3.1: tutte e tre le parti del progetto. Per giocare leggi la
+Versione 0.4.0: tutte e tre le parti del progetto. Per giocare leggi la
 [guida](docs/guida-gioco.md), con tutte le ricette; le novità sono in [CHANGELOG.md](CHANGELOG.md).
 
 ## Cosa c'è
@@ -53,15 +53,16 @@ Il gas si misura in unità: un blocco ne contiene fino a 8, un'ampolla 4.
   accovacciati a mani vuote per tornare a tutti.
 - **Tubo del gas**: collega le macchine. Un solo gas per rete; se lo rompi, il gas
   che contiene esce.
-- **Pompa del gas**: sposta il gas nel verso della freccia, anche da e verso l'aria.
+- **Pompa del gas**: sposta il gas nel verso della freccia, anche da e verso l'aria. Si
+  piazza in orizzontale, dove guardi; accovacciati per puntarla su o giù.
 - **Serbatoio**: 64 unità di un solo gas. Si riempie con le ampolle, si svuota con
   le bottiglie, conserva il contenuto quando lo rompi e dà un segnale al comparatore.
 - **Forno a gas**: cuoce come una fornace bruciando grisù, da tubi o ampolle. Se
   resta acceso senza pause accelera, fino al triplo in due minuti.
 
 Pompa e aspiratore si fermano con un segnale di redstone. La loro spia è verde se
-lavorano, rossa se l'uscita è bloccata, grigia se sono fermi; un clic a mani vuote
-dice il motivo.
+lavorano, rossa se non riescono a spingere, grigia se sono fermi; un clic a mani
+vuote dice il motivo (destinazione piena o uscita bloccata).
 
 Impianto minimo: aspiratore vicino al grisù → tubi → serbatoio → pompa → forno.
 
@@ -72,12 +73,12 @@ ampolla di grisù, la maschera di ferro con quella di stoffa.
 ## Installazione
 1. Serve Minecraft Java 1.20.1 con **Forge 47.4.16** (o un'altra versione 47.x;
    provata solo con questa).
-2. Scarica [esalazioni-0.3.1.jar](https://github.com/allycat3372/merdcraft_moddato/raw/main/scarica/esalazioni-0.3.1.jar)
+2. Scarica [esalazioni-0.4.0.jar](https://github.com/allycat3372/merdcraft_moddato/raw/main/scarica/esalazioni-0.4.0.jar)
    e mettilo nella cartella `mods`, senza scompattarlo.
 3. In multigiocatore la mod serve sia sul server sia su ogni computer.
 
 Le sacche di gas nascono solo nelle zone **non ancora esplorate**. I mondi creati
-con la 0.1.0 e la 0.2.0 si possono aprire con la 0.3.1: togli il vecchio jar da `mods` e fai prima
+con la 0.1.0, la 0.2.0 e la 0.3.x si possono aprire con la 0.4.0: togli il vecchio jar da `mods` e fai prima
 una copia del mondo.
 
 ## Come provare i gas

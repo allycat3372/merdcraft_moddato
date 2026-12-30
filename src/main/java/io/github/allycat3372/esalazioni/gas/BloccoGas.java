@@ -3,6 +3,8 @@ package io.github.allycat3372.esalazioni.gas;
 import io.github.allycat3372.esalazioni.gas.TipoGas.Infiammabilita;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -40,6 +43,9 @@ public class BloccoGas extends Block {
 
     private static BlockBehaviour.Properties proprieta(TipoGas tipo) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of();
+        if (tipo.fuoco == Infiammabilita.FIAMMA) {
+            p.offsetType(BlockBehaviour.OffsetType.XYZ); // solo grafica: rompe la griglia delle fiamme
+        }
         return tipo.agisceDaFermo() ? p.randomTicks() : p;
     }
 
@@ -87,6 +93,20 @@ public class BloccoGas extends Block {
             Rilascio.aFineTick(server, pos, tipo, stato.getValue(CONCENTRAZIONE));
         }
         super.onRemove(stato, level, pos, nuovo, mosso);
+    }
+
+    // --- Particelle: solo lato client, poche (il gioco estrae a sorte i blocchi vicini al giocatore) ---
+
+    @Override
+    public void animateTick(BlockState stato, Level level, BlockPos pos, RandomSource caso) {
+        boolean fiamma = tipo.fuoco == Infiammabilita.FIAMMA;
+        if (caso.nextInt(fiamma ? 3 : 5) != 0) {
+            return;
+        }
+        level.addParticle(fiamma ? ParticleTypes.SMALL_FLAME : new DustParticleOptions(
+                        Vec3.fromRGB24(tipo.colore).toVector3f(), 0.8F),
+                pos.getX() + caso.nextDouble(), pos.getY() + caso.nextDouble(), pos.getZ() + caso.nextDouble(),
+                0.0D, fiamma ? 0.02D : 0.0D, 0.0D);
     }
 
     // --- Gas che fanno male al contatto ---
