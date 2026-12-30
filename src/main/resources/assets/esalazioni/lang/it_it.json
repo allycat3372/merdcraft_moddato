@@ -36,6 +36,8 @@
   "item.esalazioni.maschera_stoffa": "Maschera di stoffa",
   "item.esalazioni.maschera_stoffa.aiuto": "Evita il soffocamento da gas; si consuma mentre protegge",
   "subtitles.esalazioni.rilevatore.tic": "Il rilevatore ticchetta",
+  "subtitles.esalazioni.scheggia.lancio": "Una scheggia vola",
+  "subtitles.esalazioni.scheggia.rottura": "Una scheggia si rompe",
   "death.attack.esalazioni.soffocamento_gas": "%1$s ha respirato troppo gas",
   "death.attack.esalazioni.soffocamento_gas.player": "%1$s ha respirato troppo gas durante uno scontro con %2$s",
   "death.attack.esalazioni.ustione_vapore": "%1$s è finito lesso nel vapore",

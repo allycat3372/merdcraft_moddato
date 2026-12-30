@@ -36,6 +36,8 @@
   "item.esalazioni.maschera_stoffa": "Cloth Mask",
   "item.esalazioni.maschera_stoffa.aiuto": "Prevents gas suffocation; wears out while protecting",
   "subtitles.esalazioni.rilevatore.tic": "Gas detector ticks",
+  "subtitles.esalazioni.scheggia.lancio": "Shard thrown",
+  "subtitles.esalazioni.scheggia.rottura": "Shard shatters",
   "death.attack.esalazioni.soffocamento_gas": "%1$s breathed in too much gas",
   "death.attack.esalazioni.soffocamento_gas.player": "%1$s breathed in too much gas whilst fighting %2$s",
   "death.attack.esalazioni.ustione_vapore": "%1$s was steamed",

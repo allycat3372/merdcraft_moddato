@@ -44,7 +44,8 @@ Un blocco di gas contiene fino a 8 unità, un'ampolla 4, un serbatoio 64.
 - **Aspiratore**: prende il gas entro 2 blocchi e lo manda in tubi o serbatoi.
   Clic con un'ampolla = solo quel gas; accovacciato a mani vuote = tutti.
 - **Tubo**: collega. Un solo gas per rete.
-- **Pompa**: spinge il gas nel verso della freccia.
+- **Pompa**: spinge il gas nel verso della freccia. La freccia punta dove guardi
+  quando la piazzi: se guardi molto in basso o in alto, punta giù o su.
 - **Serbatoio**: ampolla per riempire, bottiglia per svuotare. Se lo rompi, il gas resta dentro.
 - **Forno a gas**: va a grisù; più resta acceso, più è veloce (fino al triplo).
 - **Lanterna a gas**: un'ampolla di grisù, 10 minuti di luce che non accende il gas.

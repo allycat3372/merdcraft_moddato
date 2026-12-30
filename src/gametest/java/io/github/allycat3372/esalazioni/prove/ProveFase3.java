@@ -7,6 +7,8 @@ import static io.github.allycat3372.esalazioni.prove.ProveGas.stanza;
 import static io.github.allycat3372.esalazioni.prove.ProveGas.uguale;
 import static io.github.allycat3372.esalazioni.prove.ProveGas.vero;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import io.github.allycat3372.esalazioni.Config;
 import io.github.allycat3372.esalazioni.Esalazioni;
 import io.github.allycat3372.esalazioni.Registri;
@@ -18,7 +20,13 @@ import io.github.allycat3372.esalazioni.gas.TipoGas;
 import io.github.allycat3372.esalazioni.mondo.EmissioneOscuria;
 import io.github.allycat3372.esalazioni.oggetti.CristalloSentinella;
 import io.github.allycat3372.esalazioni.oggetti.ScheggiaEntity;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -41,11 +49,39 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /** Criteri di verifica della Fase 3. */
 @GameTestHolder(Esalazioni.MODID)
 @PrefixGameTestTemplate(false)
 public class ProveFase3 {
+
+    // --- Suoni ---
+
+    @GameTest(template = VUOTA)
+    public static void ogniSuonoHaUnSottotitoloTradotto(GameTestHelper t) {
+        JsonObject suoni = risorsa("sounds.json");
+        List<JsonObject> lingue = List.of(risorsa("lang/it_it.json"), risorsa("lang/en_us.json"));
+        for (ResourceLocation id : ForgeRegistries.SOUND_EVENTS.getKeys()) {
+            if (!id.getNamespace().equals(Esalazioni.MODID)) {
+                continue;
+            }
+            vero(t, "manca in sounds.json: " + id, suoni.has(id.getPath()));
+            String chiave = suoni.getAsJsonObject(id.getPath()).get("subtitle").getAsString();
+            vero(t, "sottotitolo non tradotto: " + chiave, lingue.stream().allMatch(l -> l.has(chiave)));
+        }
+        vero(t, "suoni scheggia", Registri.LANCIO_SCHEGGIA.isPresent() && Registri.ROTTURA_SCHEGGIA.isPresent());
+        t.succeed();
+    }
+
+    private static JsonObject risorsa(String nome) {
+        try (Reader lettore = new InputStreamReader(Objects.requireNonNull(Esalazioni.class
+                .getResourceAsStream("/assets/esalazioni/" + nome), nome), StandardCharsets.UTF_8)) {
+            return JsonParser.parseReader(lettore).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
 
     // --- Attrezzi ---
 

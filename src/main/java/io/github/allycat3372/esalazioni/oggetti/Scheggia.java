@@ -1,9 +1,9 @@
 package io.github.allycat3372.esalazioni.oggetti;
 
+import io.github.allycat3372.esalazioni.Registri;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
@@ -28,7 +28,7 @@ public class Scheggia extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player giocatore, InteractionHand mano) {
         ItemStack pila = giocatore.getItemInHand(mano);
-        level.playSound(null, giocatore.blockPosition(), SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.5F, 1.4F);
+        level.playSound(null, giocatore.blockPosition(), Registri.LANCIO_SCHEGGIA.get(), SoundSource.PLAYERS, 0.5F, 1.4F);
         giocatore.getCooldowns().addCooldown(this, 10);
         if (!level.isClientSide) {
             ScheggiaEntity scheggia = new ScheggiaEntity(level, giocatore);

@@ -475,9 +475,12 @@ def modelli():
     for nome in ("rilevatore", "maschera_stoffa", "maschera_ferro", "lanterna_gas", "scheggia_luminosa"):
         scrivi(ASSETS / f"models/item/{nome}.json",
                {"parent": "minecraft:item/generated", "textures": {"layer0": f"esalazioni:item/{nome}"}})
-    scrivi(ASSETS / "sounds.json", {"rilevatore.tic": {
-        "subtitle": "subtitles.esalazioni.rilevatore.tic",
-        "sounds": [{"name": "minecraft:block.note_block.hat", "type": "event"}]}})
+    scrivi(ASSETS / "sounds.json", {id_: {
+        "subtitle": f"subtitles.esalazioni.{id_}",
+        "sounds": [{"name": f"minecraft:{di_gioco}", "type": "event"}]}
+        for id_, di_gioco in (("rilevatore.tic", "block.note_block.hat"),
+                              ("scheggia.lancio", "entity.snowball.throw"),
+                              ("scheggia.rottura", "block.amethyst_cluster.break"))})
 
 
 def modelli_macchine():
@@ -607,6 +610,8 @@ def testi():
     voce("item.esalazioni.maschera_stoffa.aiuto", "Evita il soffocamento da gas; si consuma mentre protegge",
          "Prevents gas suffocation; wears out while protecting")
     voce("subtitles.esalazioni.rilevatore.tic", "Il rilevatore ticchetta", "Gas detector ticks")
+    voce("subtitles.esalazioni.scheggia.lancio", "Una scheggia vola", "Shard thrown")
+    voce("subtitles.esalazioni.scheggia.rottura", "Una scheggia si rompe", "Shard shatters")
     voce("death.attack.esalazioni.soffocamento_gas", "%1$s ha respirato troppo gas",
          "%1$s breathed in too much gas")
     voce("death.attack.esalazioni.soffocamento_gas.player",

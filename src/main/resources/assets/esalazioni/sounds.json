@@ -7,5 +7,23 @@
         "type": "event"
       }
     ]
+  },
+  "scheggia.lancio": {
+    "subtitle": "subtitles.esalazioni.scheggia.lancio",
+    "sounds": [
+      {
+        "name": "minecraft:entity.snowball.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "scheggia.rottura": {
+    "subtitle": "subtitles.esalazioni.scheggia.rottura",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_cluster.break",
+        "type": "event"
+      }
+    ]
   }
 }

@@ -127,8 +127,10 @@ public final class Registri {
     public static final RegistryObject<MenuType<FornoGasMenu>> FORNO_MENU = MENU.register("forno_gas",
             () -> new MenuType<>(FornoGasMenu::new, FeatureFlags.VANILLA_SET));
 
-    public static final RegistryObject<SoundEvent> TIC = SUONI.register("rilevatore.tic",
-            () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Esalazioni.MODID, "rilevatore.tic")));
+    public static final RegistryObject<SoundEvent> TIC = suono("rilevatore.tic");
+    // Suoni del gioco riusati, con un sottotitolo proprio: senza, la scheggia "era" una palla di neve.
+    public static final RegistryObject<SoundEvent> LANCIO_SCHEGGIA = suono("scheggia.lancio");
+    public static final RegistryObject<SoundEvent> ROTTURA_SCHEGGIA = suono("scheggia.rottura");
 
     static {
         GENERATORI.register("sacca_gas", SaccaGas::new);
@@ -151,6 +153,11 @@ public final class Registri {
     }
 
     private Registri() {
+    }
+
+    private static RegistryObject<SoundEvent> suono(String id) {
+        return SUONI.register(id,
+                () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(Esalazioni.MODID, id)));
     }
 
     private static BlockBehaviour.Properties metallo() {

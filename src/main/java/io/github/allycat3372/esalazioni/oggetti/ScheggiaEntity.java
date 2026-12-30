@@ -5,7 +5,6 @@ import io.github.allycat3372.esalazioni.gas.Combustione;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -71,7 +70,7 @@ public class ScheggiaEntity extends ThrowableItemProjectile {
 
     private void rompi(ServerLevel level) {
         level.sendParticles(ParticleTypes.END_ROD, getX(), getY(), getZ(), 8, 0.1, 0.1, 0.1, 0.05);
-        level.playSound(null, blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.NEUTRAL, 0.8F, 1.4F);
+        level.playSound(null, blockPosition(), Registri.ROTTURA_SCHEGGIA.get(), SoundSource.NEUTRAL, 0.8F, 1.4F);
         discard();
     }
 }

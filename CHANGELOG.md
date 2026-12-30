@@ -1,5 +1,10 @@
 # Novità
 
+## 0.3.1 — 2026-12-30
+- Corretto: la scheggia luminosa ha sottotitoli suoi (prima il gioco scriveva
+  "Palla di neve lanciata" e "Blocco distrutto").
+- Guida: spiegato come si decide il verso della freccia della pompa.
+
 ## 0.3.0 — 2026-12-26
 Terza parte (Fase 3).
 
