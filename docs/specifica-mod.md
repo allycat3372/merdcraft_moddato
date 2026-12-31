@@ -78,6 +78,12 @@ e numeri. I valori qui sotto sono di partenza e vanno messi in configurazione.
 ### 2.1 Scelte di progetto (valgono per tutte le fasi)
 - **Un blocco per ogni gas**, con la proprietà `concentrazione` da 1 a 8.
   Nessuna collisione, sostituibile, non lascia oggetti, distrutto dai pistoni.
+- **Aspetto** (dalla 0.5.0): altezza disegnata di 2 pixel per unità, sul fondo se
+  il peso è positivo, in alto se negativo, al centro se zero. Verso lo stesso gas
+  sopra o sotto il blocco si allunga fino al bordo. Una faccia si nasconde solo
+  nella parte coperta (stesso gas o blocco opaco). Irregolarità di ±1,25 pixel
+  uguali per i blocchi vicini; a 8 il blocco è pieno. Solo grafica.
+  Verifica: prove in `ProveForma`.
 - Il gas si muove con **tick programmati** (mai tutti i blocchi a ogni tick) e
   non si riprogramma quando è fermo; si risveglia se un vicino cambia.
 - La quantità si **conserva**: spostarsi non crea gas. Si perde solo per

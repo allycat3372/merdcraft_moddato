@@ -77,7 +77,10 @@ public final class Poteri {
         Vec3 fine = corpo(bersaglio);
         for (int i = 0; i <= 12; i++) {
             Vec3 p = centro.lerp(fine, i / 12.0);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 2, 0.08, 0.08, 0.08, 0.02);
+            // La prima nasce dentro il gas, le altre lungo il tragitto fino al bersaglio.
+            Vec3 q = i == 0 ? FormaGas.puntoDentro(level, pos, MotoGas.blocco(TipoGas.NUBE_ELETTRICA).con(quantita), level.random) : p;
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 2, i == 0 ? 0 : 0.08,
+                    i == 0 ? 0 : 0.08, i == 0 ? 0 : 0.08, 0.02);
         }
         level.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.4F, 1.8F);
         bersaglio.hurt(Effetti.danno(level, SCARICA), danno);
@@ -141,8 +144,10 @@ public final class Poteri {
             } else {
                 Block.popResource(level, pos, prodotto);
                 level.playSound(null, vicino, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.2F);
-                level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                        10, 0.3, 0.3, 0.3, 0.01);
+                for (int i = 0; i < 10; i++) {
+                    Vec3 p = FormaGas.puntoDentro(level, pos, MotoGas.blocco(TipoGas.GAS_SOLARE).con(quantita), caso);
+                    level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0, 0, 0, 0.01);
+                }
             }
             MotoGas.scrivi(level, pos, MotoGas.blocco(TipoGas.GAS_SOLARE), quantita - COSTO);
             return true;

@@ -1,5 +1,13 @@
 # Novità
 
+## 0.5.0 — 2026-12-31
+- I gas non sono più cubi: l'altezza segue la quantità (2 pixel per unità, 8 =
+  blocco pieno). Chi scende sta sul fondo, chi sale in alto, chi galleggia in mezzo.
+- Allargandosi il gas si divide in pezzi sempre più bassi, con bordi irregolari
+  che combaciano. Vale anche per fumo e fiamme; le particelle nascono nel gas.
+- Cambia solo l'aspetto: regole, respirazione e salvataggi restano uguali.
+- I mondi della 0.4.0 si aprono senza perdere nulla.
+
 ## 0.4.0 — 2026-12-30
 - Gas più visibili anche quando sono radi: fiocchi, poche particelle e un filo di
   luce nel buio. Grisù e mofeta hanno un colore più acceso.

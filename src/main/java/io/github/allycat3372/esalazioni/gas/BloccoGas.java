@@ -2,7 +2,6 @@ package io.github.allycat3372.esalazioni.gas;
 
 import io.github.allycat3372.esalazioni.gas.TipoGas.Infiammabilita;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -44,7 +43,7 @@ public class BloccoGas extends Block {
     private static BlockBehaviour.Properties proprieta(TipoGas tipo) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of();
         if (tipo.fuoco == Infiammabilita.FIAMMA) {
-            p.offsetType(BlockBehaviour.OffsetType.XYZ); // solo grafica: rompe la griglia delle fiamme
+            p.offsetType(BlockBehaviour.OffsetType.XZ); // solo grafica: rompe la griglia delle fiamme
         }
         return tipo.agisceDaFermo() ? p.randomTicks() : p;
     }
@@ -103,10 +102,10 @@ public class BloccoGas extends Block {
         if (caso.nextInt(fiamma ? 3 : 5) != 0) {
             return;
         }
+        Vec3 p = FormaGas.puntoDentro(level, pos, stato, caso);
         level.addParticle(fiamma ? ParticleTypes.SMALL_FLAME : new DustParticleOptions(
                         Vec3.fromRGB24(tipo.colore).toVector3f(), 0.8F),
-                pos.getX() + caso.nextDouble(), pos.getY() + caso.nextDouble(), pos.getZ() + caso.nextDouble(),
-                0.0D, fiamma ? 0.02D : 0.0D, 0.0D);
+                p.x, p.y, p.z, 0.0D, fiamma ? 0.02D : 0.0D, 0.0D);
     }
 
     // --- Gas che fanno male al contatto ---
@@ -118,7 +117,7 @@ public class BloccoGas extends Block {
         }
     }
 
-    // --- Aspetto: niente contorno, niente ombra, facce interne nascoste ---
+    // --- Aspetto: niente contorno, niente ombra (la forma è in FormaGas) ---
 
     @Override
     public VoxelShape getShape(BlockState stato, BlockGetter level, BlockPos pos, CollisionContext contesto) {
@@ -138,10 +137,5 @@ public class BloccoGas extends Block {
     @Override
     public float getShadeBrightness(BlockState stato, BlockGetter level, BlockPos pos) {
         return 1.0F;
-    }
-
-    @Override
-    public boolean skipRendering(BlockState stato, BlockState vicino, Direction lato) {
-        return vicino.is(this) || super.skipRendering(stato, vicino, lato);
     }
 }

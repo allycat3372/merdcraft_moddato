@@ -97,7 +97,7 @@ def texture_gas():
             x0, y0 = x + caso.randrange(4), y + caso.randrange(5)
             punti |= {((x0 + dx) % 16, (y0 + dy) % 16) for dx, dy in caso.choice(forme)}
     for c in range(1, 9):
-        velo, fiocco = 48 + 11 * c, 140 + 7 * c  # mai un muro: al massimo 136 e 196 su 255
+        velo, fiocco = 90 + 6 * c, 170 + 3 * c  # la quantità si legge dall'altezza: anche il poco si vede
         salva_png(ASSETS / f"textures/block/gas_{c}.png",
                   [[(255, 255, 255, fiocco) if (x, y) in punti else
                     (g := 180 + int(60 * q), g, g, int(velo * (0.7 + 0.3 * q)))

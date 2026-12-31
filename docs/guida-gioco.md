@@ -9,6 +9,11 @@
 
 ## I gas
 
+L'altezza di un gas dice quanto ce n'è: blocco pieno = 8, mezzo blocco = 4, un
+velo = 1. Allargandosi si abbassa. Chi scende sta per terra, chi sale sotto il
+soffitto, chi galleggia a mezz'aria. Per riempire un'ampolla serve almeno mezzo
+blocco.
+
 | Gas | Dove | Che cosa fa | Come difendersi |
 |---|---|---|---|
 | Grisù | Overworld, Y -32–48 | sale; brucia; soffoca piano | niente fiamme, maschera |
